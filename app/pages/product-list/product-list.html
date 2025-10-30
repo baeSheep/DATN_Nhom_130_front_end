@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="app/pages/product-list/product-list.css">
+<div ng-controller="ProductListCtrl" class="container product-page">
+
+  <!-- Filter Bar -->
+  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4 filter-bar">
+    <!-- Breadcrumb -->
+    <div class="container py-3">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item">
+            <a ui-sref="home" class="text-decoration-none text-dark">Home</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">{{selectedCategory ? categoryNames[selectedCategory] :
+            'All Products'}}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <select class="form-select form-select-sm w-auto" ng-model="sortOption" ng-change="filterAndSortProducts()">
+      <option value="">Sắp xếp</option>
+      <option value="priceAsc">Giá tăng dần</option>
+      <option value="priceDesc">Giá giảm dần</option>
+      <option value="nameAsc">Tên A → Z</option>
+      <option value="newest">Mới nhất</option>
+    </select>
+  </div>
+
+  <!-- Product Grid -->
+
+  <div ng-include="'app/components/product-cart/product-card.component.html'"></div>
+
+  <!-- Pagination -->
+  <nav class="mt-5" ng-if="totalPages > 1">
+    <ul class="pagination justify-content-center">
+      <!-- First Page -->
+      <li class="page-item" ng-class="{disabled: currentPage == 1}">
+        <a class="page-link" ng-click="changePage(1)" aria-label="First">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+
+      <!-- Previous Page -->
+      <li class="page-item" ng-class="{disabled: currentPage == 1}">
+        <a class="page-link" ng-click="changePage(currentPage - 1)" aria-label="Previous">
+          <span aria-hidden="true">‹</span>
+        </a>
+      </li>
+
+      <!-- Page Numbers -->
+      <li class="page-item" ng-repeat="page in pages" ng-class="{active: currentPage == page}">
+        <a class="page-link" ng-click="changePage(page)">{{page}}</a>
+      </li>
+
+      <!-- Next Page -->
+      <li class="page-item" ng-class="{disabled: currentPage == totalPages}">
+        <a class="page-link" ng-click="changePage(currentPage + 1)" aria-label="Next">
+          <span aria-hidden="true">›</span>
+        </a>
+      </li>
+
+      <!-- Last Page -->
+      <li class="page-item" ng-class="{disabled: currentPage == totalPages}">
+        <a class="page-link" ng-click="changePage(totalPages)" aria-label="Last">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Results Count -->
+  <div class="results-count text-center">
+    Hiển thị {{(currentPage-1) * itemsPerPage + 1}} - {{currentPage * itemsPerPage > filteredProducts.length ?
+    filteredProducts.length : currentPage * itemsPerPage}}
+    trong tổng số {{filteredProducts.length}} sản phẩm
+  </div>
+</div>

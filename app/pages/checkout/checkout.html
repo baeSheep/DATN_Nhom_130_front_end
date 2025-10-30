@@ -1,0 +1,122 @@
+<link rel="stylesheet" href="app/pages/checkout/checkout.css">
+<div class="container py-5" ng-controller="CheckoutCtrl">
+    <div class="row">
+
+        <!-- Left: Shipping Info -->
+        <div class="col-lg-8">
+            <h4 class="mb-4 fw-bold">Thông tin giao hàng</h4>
+
+            <form novalidate class="shipping-form">
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Họ và tên</label>
+                        <input type="text" class="form-control" ng-model="order.customer.name">
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" ng-model="order.customer.email">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số điện thoại</label>
+                    <input type="text" class="form-control" ng-model="order.customer.phone">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ</label>
+                    <input type="text" class="form-control" ng-model="order.customer.address">
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Tỉnh / Thành"
+                            ng-model="order.customer.city">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Quận / Huyện"
+                            ng-model="order.customer.district">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Phường / Xã"
+                            ng-model="order.customer.ward">
+                    </div>
+                </div>
+
+                <h5 class="fw-bold ">Phương thức thanh toán</h5>
+
+                <div class="payment-option">
+                    <input type="radio" name="paymentMethod" ng-model="order.payment.method" value="cod" id="pay-cod">
+                    <label for="pay-cod">Thanh toán khi giao hàng (COD)</label>
+                </div>
+
+                <div class="payment-option mb-4">
+                    <input type="radio" name="paymentMethod" ng-model="order.payment.method" value="bank" id="pay-bank">
+                    <label for="pay-bank">Chuyển khoản qua ngân hàng</label>
+                </div>
+
+            </form>
+
+            <button class="btn btn-dark px-5 mt-2" ng-click="submitOrder()" style="float: right;">
+                Hoàn tất đơn hàng
+            </button>
+
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="col-lg-4">
+            <div class="border p-4 rounded shadow-sm">
+                <h5 class="fw-bold mb-3">Đơn hàng</h5>
+
+                <div class="mb-3" ng-repeat="item in cartItems">
+                    <div class="d-flex align-items-start gap-2 mb-2">
+                        <img ng-src="{{item.product.image}}" alt="{{item.product.name}}" 
+                             class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="fw-semibold">{{item.product.name}}</div>
+                                    <div class="text-muted small">
+                                        Size: {{item.size}} | Số lượng: {{item.qty}}
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div>{{item.product.price * item.qty | currency:"":0}}đ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Mã giảm giá" ng-model="couponCode">
+                    <button class="btn btn-outline-dark" ng-click="applyCoupon()">Áp dụng</button>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Tạm tính:</span>
+                    <span>{{subtotal | currency:"":0}}đ</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Phí vận chuyển:</span>
+                    <span>{{shippingFee || 0 | currency:"":0}}đ</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2" ng-if="discount > 0">
+                    <span class="text-muted">Giảm giá:</span>
+                    <span class="text-danger">-{{discount | currency:"":0}}đ</span>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                    <span>Tổng cộng:</span>
+                    <span class="text-danger">{{total | currency:"":0}}đ</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

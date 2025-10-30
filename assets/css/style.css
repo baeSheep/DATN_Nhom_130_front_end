@@ -1,0 +1,110 @@
+
+        @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    :root {
+        /* Light mode variables */
+        --background-color: #ffffff;
+        --text-color: #111111;
+        --border-color: #eaeaea;
+        --card-bg: #ffffff;
+        --nav-bg: #ffffff;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --hover-bg: #f8f9fa;
+        --input-bg: #ffffff;
+        --input-border: #dee2e6;
+        --bs-primary: #111;
+        --bs-secondary: #6c757d;
+        --bs-success: #28a745;
+        --bs-info: #17a2b8;
+        --bs-warning: #ffc107;
+        --bs-danger: #dc3545;
+        --bs-light: #f8f9fa;
+        --bs-dark: #343a40;
+    }
+
+   
+    /* Apply variables */
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Navbar styles */
+    .navbar {
+        background-color: var(--nav-bg) !important;
+        border-color: var(--border-color);
+    }
+
+    .nav-link {
+        color: var(--text-color) !important;
+    }
+
+    /* Card styles */
+    .card {
+        background-color: var(--card-bg);
+        border-color: var(--border-color);
+    }
+
+    /* Form styles */
+    .form-control {
+        background-color: var(--input-bg);
+        border-color: var(--input-border);
+        color: var(--text-color);
+    }
+
+    .form-control:focus {
+        background-color: var(--input-bg);
+        color: var(--text-color);
+    }
+
+    /* Button styles */
+    .btn-outline-dark {
+        color: var(--text-color);
+        border-color: var(--text-color);
+    }
+
+    .btn-outline-dark:hover {
+        background-color: var(--text-color);
+        color: var(--background-color);
+    }
+
+    /* Search and cart dropdowns */
+    .search-dropdown, .mini-cart {
+        background-color: var(--card-bg) !important;
+        border-color: var(--border-color);
+    }
+
+    .search-item:hover {
+        background-color: var(--hover-bg);
+    }
+
+    /* Modal styles */
+    .modal-content {
+        background-color: var(--card-bg);
+        border-color: var(--border-color);
+    }
+
+    /* Table styles */
+    .table {
+        color: var(--text-color);
+    }
+
+    /* Border utilities */
+    .border, .border-top, .border-bottom, .border-start, .border-end {
+        border-color: var(--border-color) !important;
+    }
+
+    /* Text utilities */
+    .text-dark {
+        color: var(--text-color) !important;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #fff;
+      color: #111;
+    }

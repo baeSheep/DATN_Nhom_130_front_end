@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" >
+<head>
+    <meta charset="UTF-8">
+    <title>OVINA</title>
+
+    <!-- Bootstrap & Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body ng-app="hadesApp">
+
+    <!-- Header -->
+    <div ng-include="'app/components/navbar/navbar.component.html'"></div>
+
+    <main class="container mt-4 pt-lg-5">
+        <div ui-view></div>
+    </main>
+
+    <!-- Footer -->
+    <div ng-include="'app/components/footer/footer.component.html'"></div>
+
+    <!-- AngularJS & Router -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.28/angular-ui-router.min.js"></script>
+
+    <!-- App JS -->
+    <script src="app/app.module.js"></script>
+    
+    <script src="app/services/product.service.js"></script>
+    <script src="app/services/cart.service.js"></script>
+
+    <script src="app/controllers/home.controller.js"></script>
+    <script src="app/controllers/header.controller.js"></script>
+    <script src="app/controllers/productList.controller.js"></script>
+    <script src="app/controllers/productDetail.controller.js"></script>
+    <script src="app/controllers/cart.controller.js"></script>
+    <script src="app/controllers/loginRegister.controller.js"></script>
+    <script src="app/controllers/search.controller.js"></script>
+    <script src="app/app.routes.js"></script>
+</body>
+</html>

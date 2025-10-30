@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="app/components/product-cart/product-card.component.css">
+
+  <!-- Product Cards Grid -->
+<div class="container mb-5">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" ng-repeat="p in displayedProducts">
+        <div class="product-card">
+            <div class="product-img-wrapper">
+              <a ui-sref="product-detail({ id: p.id })" class="text-decoration-none text-dark">
+                <img ng-src="{{p.image}}" alt="{{p.name}}" class="product-img">
+              </a>
+              <div class="product-action-btns">
+                <button class="quick-buy-btn" ui-sref="checkout">Mua ngay</button>
+                <button class="quick-add-btn" ng-click="addQuick(p); $event.stopPropagation();">Thêm vào giỏ</button>
+              </div>
+            </div>
+
+            <div class="product-info mt-2">
+              <a ui-sref="product-detail({ id: p.id })" class="text-decoration-none text-dark">
+                <div class="product-title">{{p.name}}</div>
+                <div class="product-price">{{p.price | currency:'₫':0}}</div>
+              </a>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>

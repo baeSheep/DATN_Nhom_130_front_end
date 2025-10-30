@@ -1,0 +1,68 @@
+
+    /* Container từng lựa chọn thanh toán */
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    /* Radio button */
+    .payment-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #000;
+      background-color: #fff;
+      border-radius: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      margin-right: 12px;
+      position: relative;
+    }
+
+    /* Container từng lựa chọn thanh toán */
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    /* Radio button */
+    .payment-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #000;
+      background-color: #fff;
+      border-radius: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      margin-right: 12px;
+      position: relative;
+    }
+
+    /* Khi chọn */
+    .payment-option input[type="radio"]:checked {
+      border-color: #000;
+    }
+
+    .payment-option input[type="radio"]:checked::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 10px;
+      height: 10px;
+      background-color: #000;
+      border-radius: 50%;
+    }
+
+    /* Label */
+    .payment-option label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #000;
+      cursor: pointer;
+    }

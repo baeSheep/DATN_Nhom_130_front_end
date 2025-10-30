@@ -1,0 +1,141 @@
+<link rel="stylesheet" href="app/components/navbar/navbar.component.css">
+<nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" ui-sref="home">
+            <img src="assets/images/logo.png" alt="Shop Logo" height="32">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+            <ul class="navbar-nav mb-2 mb-lg-0 gap-4">
+                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: null})">All</a></li>
+                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Topwear'})">Tops</a></li>
+                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Bottomwear'})">Bottoms</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Outerwear'})">Outerwear</a>
+                </li>
+                <li class="nav-item"><a class="nav-link"
+                        ui-sref="product-list({category: 'Accessories'})">Accessories</a></li>
+                <li class="nav-item"><a class="nav-link text-danger" ui-sref="product-list({sale: true})">Sale</a></li>
+            </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 fs-5">
+            <div ng-controller="SearchCtrl" class="position-relative">
+                <i class="bi bi-search" ng-click="toggleSearch()" style="cursor: pointer;"></i>
+
+                <!-- Search Dropdown -->
+                <div class="search-dropdown shadow bg-white p-3" ng-show="showSearch">
+                    <div class="mb-3">
+                        <div class="search-input-wrapper">
+                            <input type="text" class="form-control" placeholder="Tìm kiếm sản phẩm..."
+                                ng-model="searchQuery" ng-change="search()" ng-model-options="{ debounce: 300 }">
+                            <i class="bi bi-x-lg" ng-show="searchQuery" ng-click="clearSearch()"
+                                style="cursor: pointer;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Search Results -->
+                    <div class="search-results" ng-show="searchQuery">
+                        <div ng-if="searchResults.length === 0" class="text-center py-3">
+                            Không tìm thấy sản phẩm
+                        </div>
+
+                        <div ng-repeat="product in searchResults"
+                            class="search-item d-flex align-items-center gap-2 p-2" ng-click="goToProduct(product)">
+                            <img ng-src="{{product.image}}" alt="{{product.name}}" class="search-item-img">
+                            <div>
+                                <div class="fw-semibold">{{product.name}}</div>
+                                <div class="text-danger">{{product.price | currency:'₫':0}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3" ng-show="searchResults.length > 0">
+                        <a ui-sref="product-list({ search: searchQuery })" class="text-dark text-decoration-none">
+                            Xem tất cả kết quả
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- <a ui-sref="login-register" class="text-dark" style="cursor: pointer; text-decoration: none;">
+                <i class="bi bi-person"></i>
+            </a> -->
+            <!-- <a ui-sref="cart" class="position-relative" style="cursor: pointer; text-decoration: none; color: inherit;">
+                <i class="bi bi-bag" style="font-size: 24px;"></i>
+                <span id="cart-count"
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                    style="font-size: 12px; display: none;">
+                    0
+                </span>
+            </a> -->
+
+            <div ng-controller="HeaderCtrl">
+                <a ng-click="toggleMiniCart()" class="position-relative"
+                    style="cursor: pointer; text-decoration: none; color: inherit;">
+                    <i class="bi bi-bag" style="font-size: 24px;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge cart-badge"
+                        ng-show="cartCount > 0">
+                        {{ cartCount }}
+                    </span>
+
+                </a>
+
+                <!-- MINI CART -->
+                <div class="mini-cart shadow bg-white p-3" ng-show="showMiniCart"
+                    style="position: absolute; right: 10px; top: 60px; width: 300px; z-index: 999; border-radius: 6px;">
+
+                    <h6 class="mb-2">Giỏ hàng</h6>
+
+                    <div ng-if="cartItems.length === 0" class="text-center p-2">
+                        Chưa có sản phẩm
+                    </div>
+
+                    <div ng-repeat="item in cartItems track by $index"
+                        class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
+
+                        <div>
+                            <img ng-src="{{ item.product.image }}" width="50" class="me-2 rounded">
+                            <strong>{{ item.product.name }}</strong><br>
+                            <small class="text-muted d-block">
+                                Size:
+                                <select class="form-select form-select-sm d-inline-block w-auto" ng-model="item.size"
+                                    ng-options="s for s in item.product.sizes"
+                                    ng-change="updateSizeMini(item, item.size)">
+                                </select>
+                            </small>
+
+
+                        </div>
+
+                        <div class="text-end">
+                            {{ item.product.price * item.qty | currency:'₫':'' }}<br>
+                            <button class="btn btn-sm btn-danger mt-1" ng-click="removeFromCart($index)">X</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between fw-bold mt-2">
+                        <span>Tạm tính:</span>
+                        <span>{{ subtotal | currency:'₫':'' }}</span>
+                    </div>
+
+                    <button class="btn btn-dark w-100 mt-3" ng-click="goToCart()">
+                        Xem giỏ hàng
+                    </button>
+
+                    <button class="btn btn-outline-secondary w-100 mt-2" ng-click="closeMiniCart()">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+            <a ui-sref="login-register" class="text-dark" style="cursor: pointer; text-decoration: none;">
+                <i class="bi bi-person"></i>
+            </a>
+        </div>
+
+    </div>
+
+</nav>

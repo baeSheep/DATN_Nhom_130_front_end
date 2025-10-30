@@ -1,0 +1,258 @@
+[
+    {
+        "id": 1,
+        "name": "T-shirt Basic",
+        "category": "Topwear",
+        "price": 250000,
+        "image": "https://cdn.hstatic.net/products/1000306633/dsc03012_large_349b52d4917b4a29a018ddfb0ec78b3c.jpeg",
+        "images": [
+                   "https://cdn.hstatic.net/products/1000306633/dsc03012_large_349b52d4917b4a29a018ddfb0ec78b3c.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"  
+            ],
+        "colors": [
+        { "name": "Xám", "hex": "#d3d3d3" },
+        { "name": "Đỏ", "hex": "#ff6b6b" },
+        { "name": "Đen", "hex": "#000000" }
+        ],
+        "description": "Áo thun chất liệu cotton mềm, thoáng mát, form rộng thoải mái.",
+        "sizes": [
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 150
+    },
+    {
+        "id": 2,
+        "name": "Hoodie Black",
+        "category": "Outerwear",
+        "price": 450000,
+        "image": "https://cdn.hstatic.net/products/1000306633/dsc03102_large_d83ed5ce1a5f48ca90654d6d05c6b16d.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/dsc03102_large_d83ed5ce1a5f48ca90654d6d05c6b16d.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"            ],
+        "colors": [
+        { "name": "Đen", "hex": "#000000" },
+        { "name": "Xám", "hex": "#808080" }
+        ],
+        "description": "Hoodie hai lớp, logo in trước ngực, giữ ấm tốt.",
+        "sizes": [
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 50
+    },
+    {
+        "id": 3,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },
+    {
+        "id": 4,
+        "name": "Cap Logo",
+        "category": "Accessories",
+        "price": 150000,
+        "image": "https://cdn.hstatic.net/products/1000306633/untitled_session0229_df12b11555f74d20a56aed521c237880.jpg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/untitled_session0229_df12b11555f74d20a56aed521c237880.jpg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Đen", "hex": "#000000" },    
+        { "name": "Trắng", "hex": "#ffffff" }
+        ],      
+        "description": "Quần túi hộp phong cách streetwear hiện đại.",
+        "sizes": [
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 50
+    },
+    {
+        "id": 5,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 6,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 7,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 8,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 9,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 10,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    },{
+        "id": 11,
+        "name": "Cargo Pants",
+        "category": "Bottomwear",
+        "price": 350000,
+        "image": "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+        "images": [
+                    "https://cdn.hstatic.net/products/1000306633/150925.hades3126_large_d6fa6e3989f042348e26dde4666aa94b.jpeg",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884559.jpg?v=1760780441&width=823",
+                    "https://yame.vn/cdn/shop/files/ao-khoac-seventy-seven-39-den-1174884556.jpg?v=1760780443&width=823"
+            ],
+        "colors": [
+        { "name": "Xanh lính", "hex": "#4b5320" },
+        { "name": "Be", "hex": "#f5f5dc" }
+        ],
+        "description": "Quần cargo chất liệu bền, kiểu dáng thời trang, nhiều túi tiện lợi.",
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "stock": 100
+    }
+   
+]

@@ -1,0 +1,393 @@
+<link rel="stylesheet" href="app/pages/product-detail/product-detail.css">
+<div ng-controller="ProductDetailCtrl" class="product-detail-page" ng-if="vm.product">
+  
+  <!-- Breadcrumb -->
+  <div class="container py-3">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a ui-sref="home" class="text-decoration-none text-dark">Trang chủ</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a ui-sref="product-list" class="text-decoration-none text-dark">{{vm.product.category}}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{vm.product.name}}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="container pb-5">
+    <div class="row g-4">
+
+      <!-- Left: Product Gallery -->
+      <div class="col-lg-7">
+        <div class="product-gallery">
+          <!-- Main Image -->
+          <div class="main-image-wrapper mb-3">
+            <img class="main-image img-fluid rounded" 
+                 ng-src="{{vm.currentImage || vm.product.image}}"
+                 alt="{{vm.product.name}}">
+          </div>
+
+          <!-- Thumbnail Images -->
+          <div class="thumbnail-wrapper d-flex gap-2">
+            <div class="thumbnail-item" 
+                 ng-repeat="img in vm.product.images"
+                 ng-class="{active: vm.currentImage === img}">
+              <img ng-src="{{img}}" 
+                   alt="Thumbnail {{$index + 1}}"
+                   ng-click="vm.selectImage(img)"
+                   class="img-fluid rounded cursor-pointer">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="col-lg-5">
+        <div class="product-info sticky-top" style="top: 100px;">
+          
+          <!-- Product Name -->
+          <h1 class="product-detail-title mb-3">{{vm.product.name}}</h1>
+
+          <!-- Rating & Reviews -->
+          <div class="product-rating mb-3 d-flex align-items-center">
+            <div class="stars text-warning me-2">
+              <i class="bi bi-star-fill" ng-repeat="star in [1,2,3,4,5]"></i>
+            </div>
+            <span class="text-muted">(128 đánh giá)</span>
+          </div>
+
+          <!-- Price -->
+          <div class="product-price mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <h2 class="price-current text-danger fw-bold mb-0">
+                {{vm.product.price | currency:"₫":0}}
+              </h2>
+              <span class="price-original text-muted text-decoration-line-through" ng-if="vm.product.originalPrice">
+                {{vm.product.originalPrice | currency:"₫":0}}
+              </span>
+              <span class="badge bg-danger" ng-if="vm.product.discount">
+                -{{vm.product.discount}}%
+              </span>
+            </div>
+          </div>
+
+          <!-- Color Select -->
+          <div class="product-option mb-4" ng-if="vm.product.colors">
+            <label class="option-label d-block mb-2">
+              <span class="fw-semibold">Màu sắc:</span>
+              <span class="text-muted ms-1">{{vm.selectedColor}}</span>
+            </label>
+            <div class="color-options d-flex gap-2">
+              <div class="color-item" 
+                   ng-repeat="color in vm.product.colors"
+                   ng-class="{active: vm.selectedColor === color.name}"
+                   ng-click="vm.selectColor(color)">
+                <div class="color-swatch rounded-circle" 
+                     ng-style="{'background-color': color.hex}"
+                     title="{{color.name}}">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Select -->
+          <div class="product-option mb-4">
+            <label class="option-label d-block mb-2">
+              <span class="fw-semibold">Kích thước:</span>
+              <span class="text-muted ms-1">{{vm.selectedSize}}</span>
+              <a href="#" class="float-end text-decoration-underline small text-dark">Hướng dẫn chọn size</a>
+            </label>
+            <div class="size-options d-flex flex-wrap gap-2">
+              <button type="button"
+                      class="size-btn btn btn-outline-dark"
+                      ng-repeat="s in vm.product.sizes"
+                      ng-class="{active: vm.selectedSize === s, 'disabled': s.stock === 0}"
+                      ng-disabled="s.stock === 0"
+                      ng-click="vm.selectSize(s)">
+                {{s}}
+              </button>
+            </div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="product-option mb-4">
+            <label class="option-label d-block mb-2 fw-semibold">Số lượng:</label>
+            <div class="quantity-selector d-flex align-items-center gap-3">
+              <div class="input-group" style="width: 140px;">
+                <button class="btn btn-outline-secondary" 
+                        type="button" 
+                        ng-click="vm.decreaseQty()">
+                  <i class="bi bi-dash"></i>
+                </button>
+                <input type="number" 
+                       class="form-control text-center" 
+                       ng-model="vm.qty" 
+                       min="1" 
+                       max="10">
+                <button class="btn btn-outline-secondary" 
+                        type="button" 
+                        ng-click="vm.increaseQty()">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+              <span class="text-muted small">{{vm.product.stock}} sản phẩm có sẵn</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="product-actions mb-4">
+            <button class="btn btn-dark w-100 mb-2"
+                    ng-click="vm.addToCart()"
+                    ng-disabled="!vm.selectedSize"
+                    title="{{!vm.selectedSize ? 'Vui lòng chọn size' : ''}}">
+              <i class="bi bi-cart-plus me-2"></i>
+              Add to Cart
+            </button>
+            <button class="btn btn-outline-dark w-100"
+                    ng-click="vm.buyNow()"
+                    ng-disabled="!vm.selectedSize"
+                    title="{{!vm.selectedSize ? 'Vui lòng chọn size' : ''}}">
+              Buy Now
+            </button>
+          </div>
+
+          <!-- Wishlist & Share -->
+          <div class="product-extras d-flex gap-3 mb-4 pb-4 border-bottom">
+            <button class="btn btn-light flex-fill" ng-click="vm.addToWishlist()">
+              <i class="bi bi-heart"></i> Yêu thích
+            </button>
+            <button class="btn btn-light flex-fill" ng-click="vm.shareProduct()">
+              <i class="bi bi-share"></i> Chia sẻ
+            </button>
+          </div>
+
+          <!-- Product Benefits -->
+          <div class="product-benefits">
+            <div class="benefit-item d-flex align-items-start mb-3">
+              <i class="bi bi-truck text-dark fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">MIỄN PHÍ VẬN CHUYỂN</div>
+                <div class="text-muted small">Cho đơn hàng từ 499.000₫</div>
+              </div>
+            </div>
+            <div class="benefit-item d-flex align-items-start mb-3">
+              <i class="bi bi-arrow-repeat text-dark fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">ĐỔI TRẢ DỄ DÀNG</div>
+                <div class="text-muted small">Trong vòng 7 ngày kể từ ngày mua</div>
+              </div>
+            </div>
+            <div class="benefit-item d-flex align-items-start mb-3">
+              <i class="bi bi-shield-check text-dark fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">CAM KẾT CHÍNH HÃNG</div>
+                <div class="text-muted small">100% sản phẩm chính hãng</div>
+              </div>
+            </div>
+            <div class="benefit-item d-flex align-items-start">
+              <i class="bi bi-telephone text-dark fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">HỖ TRỢ 24/7</div>
+                <div class="text-muted small">Hotline: 1900 6789</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Product Tabs -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <ul class="nav nav-tabs border-0 mb-4" id="productTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active text-dark fw-semibold px-4" 
+                    id="description-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#description" 
+                    type="button">
+              MÔ TẢ SẢN PHẨM
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-dark fw-semibold px-4" 
+                    id="specs-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#specs" 
+                    type="button">
+              THÔNG SỐ
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-dark fw-semibold px-4" 
+                    id="reviews-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#reviews" 
+                    type="button">
+              ĐÁNH GIÁ (128)
+            </button>
+          </li>
+        </ul>
+        
+        <div class="tab-content" id="productTabContent">
+          <!-- Description Tab -->
+          <div class="tab-pane fade show active" id="description" role="tabpanel">
+            <div class="description-content">
+              <p class="text-muted" ng-bind-html="vm.product.description"></p>
+              
+              <div class="mt-4" ng-if="vm.product.features">
+                <h5 class="fw-bold mb-3">Đặc điểm nổi bật:</h5>
+                <ul class="feature-list">
+                  <li ng-repeat="feature in vm.product.features">{{feature}}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specs Tab -->
+          <div class="tab-pane fade" id="specs" role="tabpanel">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <td class="fw-semibold" style="width: 30%;">Chất liệu</td>
+                  <td>{{vm.product.material || 'Cotton 100%'}}</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Màu sắc</td>
+                  <td>{{vm.getColorNames()}}</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Size</td>
+                  <td>{{vm.getSizeList()}}</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Xuất xứ</td>
+                  <td>{{vm.product.origin || 'Việt Nam'}}</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Thương hiệu</td>
+                  <td>{{vm.product.brand || 'HADES'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div class="tab-pane fade" id="reviews" role="tabpanel">
+            <div class="reviews-section">
+              <div class="review-summary mb-4 p-4 bg-light rounded">
+                <div class="row align-items-center">
+                  <div class="col-md-3 text-center">
+                    <h1 class="display-3 fw-bold mb-0">4.8</h1>
+                    <div class="stars text-warning fs-5">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                    </div>
+                    <p class="text-muted mb-0">128 đánh giá</p>
+                  </div>
+                  <div class="col-md-9">
+                    <div class="rating-bar d-flex align-items-center mb-2">
+                      <span class="me-2">5★</span>
+                      <div class="progress flex-grow-1 me-2">
+                        <div class="progress-bar bg-warning" style="width: 70%"></div>
+                      </div>
+                      <span class="text-muted small">70%</span>
+                    </div>
+                    <div class="rating-bar d-flex align-items-center mb-2">
+                      <span class="me-2">4★</span>
+                      <div class="progress flex-grow-1 me-2">
+                        <div class="progress-bar bg-warning" style="width: 20%"></div>
+                      </div>
+                      <span class="text-muted small">20%</span>
+                    </div>
+                    <div class="rating-bar d-flex align-items-center mb-2">
+                      <span class="me-2">3★</span>
+                      <div class="progress flex-grow-1 me-2">
+                        <div class="progress-bar bg-warning" style="width: 8%"></div>
+                      </div>
+                      <span class="text-muted small">8%</span>
+                    </div>
+                    <div class="rating-bar d-flex align-items-center mb-2">
+                      <span class="me-2">2★</span>
+                      <div class="progress flex-grow-1 me-2">
+                        <div class="progress-bar bg-warning" style="width: 2%"></div>
+                      </div>
+                      <span class="text-muted small">2%</span>
+                    </div>
+                    <div class="rating-bar d-flex align-items-center">
+                      <span class="me-2">1★</span>
+                      <div class="progress flex-grow-1 me-2">
+                        <div class="progress-bar bg-warning" style="width: 0%"></div>
+                      </div>
+                      <span class="text-muted small">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Review List -->
+              <div class="review-list">
+                <div class="review-item border-bottom pb-4 mb-4" ng-repeat="review in vm.reviews">
+                  <div class="d-flex gap-3">
+                    <div class="review-avatar">
+                      <div class="avatar-circle bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 50px; height: 50px;">
+                        {{review.userName.charAt(0)}}
+                      </div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                          <h6 class="mb-0 fw-semibold">{{review.userName}}</h6>
+                          <div class="stars text-warning small">
+                            <i class="bi bi-star-fill" ng-repeat="star in [1,2,3,4,5] track by $index" 
+                               ng-if="$index < review.rating"></i>
+                          </div>
+                        </div>
+                        <span class="text-muted small">{{review.date}}</span>
+                      </div>
+                      <p class="mb-2">{{review.comment}}</p>
+                      <div class="review-images d-flex gap-2" ng-if="review.images">
+                        <img ng-repeat="img in review.images" 
+                             ng-src="{{img}}" 
+                             alt="Review image"
+                             class="rounded"
+                             style="width: 80px; height: 80px; object-fit: cover;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-outline-dark w-100" ng-click="vm.loadMoreReviews()">
+                Xem thêm đánh giá
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="row mt-5" ng-controller="ProductListCtrl">
+      <div class="col-12">
+        <div class="section-header d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold mb-0">SẢN PHẨM LIÊN QUAN</h3>
+          <a ui-sref="product-list" class="text-dark text-decoration-none">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="container mb-5">
+    <div ng-include="'app/components/product-card-home/product-card-home.component.html'"></div>
+
+  </div>
+      </div>
+    </div>
+
+  </div>
+</div>

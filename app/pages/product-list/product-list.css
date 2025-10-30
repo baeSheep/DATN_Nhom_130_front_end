@@ -1,0 +1,41 @@
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    gap: 5px;
+}
+
+.page-item .page-link {
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #111;
+    background-color: transparent;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.page-item .page-link:hover {
+    background-color: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.page-item.active .page-link {
+    background-color: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: transparent;
+    border-color: #dee2e6;
+}
+
+.results-count {
+    color: #6c757d;
+    font-size: 14px;
+    margin-top: 20px;
+}

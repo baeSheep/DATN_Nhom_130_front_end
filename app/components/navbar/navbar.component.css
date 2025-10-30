@@ -1,0 +1,128 @@
+ /* Search Styles */
+    .search-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 350px;
+        border-radius: 6px;
+        margin-top: 10px;
+        z-index: 1000;
+    }
+
+    .search-input-wrapper {
+        position: relative;
+    }
+
+    .search-input-wrapper input {
+        padding-right: 35px;
+    }
+
+    .search-input-wrapper .bi-x-lg {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+    }
+
+    .search-results {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .search-item {
+        cursor: pointer;
+        transition: background-color 0.2s;
+        border-radius: 4px;
+    }
+
+    .search-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .search-item-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .search-results::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .search-results {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+
+    .navbar {
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+
+    .mini-cart {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100vh;
+      background: white;
+      border-left: 1px solid #eee;
+      padding: 20px;
+      transition: 0.35s;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-cart.active {
+      right: 0;
+    }
+
+    .mini-cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.35s;
+      z-index: 9998;
+    }
+
+    .mini-cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mini-cart-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border: 1px solid #eee;
+    }
+
+    .mini-cart-body {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .mini-cart-footer {
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+    .cart-badge {
+      background-color: rgb(233, 225, 225) !important;
+      color: black !important;
+      border: 1px solid black !important;
+      font-size: 15px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }

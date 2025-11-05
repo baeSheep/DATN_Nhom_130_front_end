@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="app/pages/profile/user-profile.css">
+<div class="container mt-5" ng-controller="UserProfileController">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="list-group shadow-sm">
+                <a href="" class="list-group-item list-group-item-action active">Thông tin</a>
+                <a href="#/orders" class="list-group-item list-group-item-action">Đơn hàng</a>
+                <a href="#/logout" class="list-group-item list-group-item-action">Đăng xuất</a>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="col-md-9">
+            <h4 class="mb-4 text-center">Thông tin cá nhân</h4>
+            <div class="card p-4 shadow-sm">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <img ng-src="{{user.photo || 'assets/default-avatar.png'}}" alt="avatar"
+                            class="rounded-circle border" width="120" height="120">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label class="form-label">Họ tên</label>
+                            <input type="text" class="form-control" ng-model="user.fullname" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Địa chỉ</label>
+                            <input type="text" class="form-control" ng-model="user.address" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" class="form-control" ng-model="user.phone" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

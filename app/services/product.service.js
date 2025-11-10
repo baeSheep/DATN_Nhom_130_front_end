@@ -1,5 +1,6 @@
 app.service("ProductService", function($http) {
 
+  //test ket noi voi back end
   var baseUrl = 'http://localhost:8080/api/products';
 
     this.getAllProducts = function() {

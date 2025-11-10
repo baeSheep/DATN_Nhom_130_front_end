@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="app/components/navbar/navbar.component.css">
+<link rel="stylesheet" href="app/pages/cart/cart.css">
 <nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm">
     <div class="container">
         <a class="navbar-brand" ui-sref="home">
@@ -74,66 +75,69 @@
             </a> -->
 
             <div ng-controller="HeaderCtrl">
-                <a ng-click="toggleMiniCart()" class="position-relative"
-                    style="cursor: pointer; text-decoration: none; color: inherit;">
-                    <i class="bi bi-bag" style="font-size: 24px;"></i>
-                    <span class="position-absolute top-0 start-100 translate-middle badge cart-badge"
-                        ng-show="cartCount > 0">
-                        {{ cartCount }}
-                    </span>
+  <a ng-click="toggleMiniCart()" class="position-relative" style="cursor:pointer; text-decoration:none; color:inherit;">
+    <i class="bi bi-bag" style="font-size:24px;"></i>
+    <span class="position-absolute top-0 start-100 translate-middle badge bg-danger"
+          ng-show="cartCount > 0">{{ cartCount }}</span>
+  </a>
 
-                </a>
+  <div class="mini-cart shadow bg-white p-3"
+       ng-show="showMiniCart"
+       style="position:absolute; right:10px; top:60px; width:300px; border-radius:6px; z-index:999;">
 
-                <!-- MINI CART -->
-                <div class="mini-cart shadow bg-white p-3" ng-show="showMiniCart"
-                    style="position: absolute; right: 10px; top: 60px; width: 300px; z-index: 999; border-radius: 6px;">
+    <h6 class="mb-2 fw-bold">Giỏ hàng</h6>
 
-                    <h6 class="mb-2">Giỏ hàng</h6>
+    <div ng-if="cartItems.length === 0" class="text-center text-muted py-2">
+      Chưa có sản phẩm
+    </div>
 
-                    <div ng-if="cartItems.length === 0" class="text-center p-2">
-                        Chưa có sản phẩm
-                    </div>
+    <div ng-repeat="item in cartItems track by $index"
+         class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
+      <div>
+        <img ng-src="{{item.product.image}}" width="50" class="rounded me-2">
+        <strong>{{item.product.name}}</strong><br>
+        <small class="text-muted">Size: {{item.size}} | Màu: {{item.color}}</small>
+      </div>
+      <div class="text-end">
+        <span>{{ item.product.price * item.qty | currency:'₫':'' }}</span><br>
+        <button class="btn btn-sm btn-danger mt-1" ng-click="removeFromCart($index)">X</button>
+      </div>
+    </div>
 
-                    <div ng-repeat="item in cartItems track by $index"
-                        class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
+    <div class="d-flex justify-content-between fw-bold mt-2">
+      <span>Tạm tính:</span>
+      <span>{{ subtotal | currency:'₫':'' }}</span>
+    </div>
 
-                        <div>
-                            <img ng-src="{{ item.product.image }}" width="50" class="me-2 rounded">
-                            <strong>{{ item.product.name }}</strong><br>
-                            <small class="text-muted d-block">
-                                Size:
-                                <select class="form-select form-select-sm d-inline-block w-auto" ng-model="item.size"
-                                    ng-options="s for s in item.product.sizes"
-                                    ng-change="updateSizeMini(item, item.size)">
-                                </select>
-                            </small>
+    <button class="btn btn-dark w-100 mt-3" ng-click="goToCart()">Xem giỏ hàng</button>
+    <button class="btn btn-outline-secondary w-100 mt-2" ng-click="closeMiniCart()">Đóng</button>
+  </div>
+</div>
 
 
-                        </div>
-
-                        <div class="text-end">
-                            {{ item.product.price * item.qty | currency:'₫':'' }}<br>
-                            <button class="btn btn-sm btn-danger mt-1" ng-click="removeFromCart($index)">X</button>
-                        </div>
-                    </div>
-
-                    <div class="d-flex justify-content-between fw-bold mt-2">
-                        <span>Tạm tính:</span>
-                        <span>{{ subtotal | currency:'₫':'' }}</span>
-                    </div>
-
-                    <button class="btn btn-dark w-100 mt-3" ng-click="goToCart()">
-                        Xem giỏ hàng
-                    </button>
-
-                    <button class="btn btn-outline-secondary w-100 mt-2" ng-click="closeMiniCart()">
-                        Đóng
-                    </button>
-                </div>
             </div>
-            <a ui-sref="login-register" class="text-dark" style="cursor: pointer; text-decoration: none;">
-                <i class="bi bi-person"></i>
+            <a ui-sref="login" class="text-dark" style="cursor: pointer; text-decoration: none;">
+                <div ng-controller="HeaderCtrl" class="d-flex align-items-center gap-3">
+                    <!-- Nếu chưa đăng nhập -->
+                    <a ng-if="!currentUser" ui-sref="login" class="text-dark" style="cursor: pointer; text-decoration: none;">
+                        <i class="bi bi-person" style="font-size: 24px;"></i>
+                    </a>
+
+                    <!-- Nếu đã đăng nhập -->
+                    <div ng-if="currentUser" class="dropdown">
+                        <a class="dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" style="text-decoration: none;">
+                            Xin chào, {{ currentUser.firstName || currentUser.email }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" ui-sref="profile">Hồ sơ cá nhân</a></li>
+                            <li><a class="dropdown-item" ng-click="logout()">Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+
             </a>
+
         </div>
 
     </div>

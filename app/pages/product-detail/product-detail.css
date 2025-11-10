@@ -133,6 +133,11 @@
     .quantity-selector .btn {
       border: none;
       background: transparent;
+      color: #000;
+    }
+    .quantity-selector .btn :hover {
+      border: none;
+      color: #000;
     }
 
     .quantity-selector input {

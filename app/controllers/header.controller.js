@@ -1,5 +1,6 @@
-app.controller("HeaderCtrl", function($scope, $state, CartService) {
+app.controller("HeaderCtrl", function($scope, $state, $rootScope, CartService, AuthService) {
 
+    // --- CART LOGIC ---
     function refreshCart() {
         $scope.cartItems = CartService.getCart();
         $scope.cartCount = CartService.getCount();
@@ -24,10 +25,30 @@ app.controller("HeaderCtrl", function($scope, $state, CartService) {
         refreshCart();
     };
 
-    $scope.goToCart = function () {
+    $scope.goToCart = function() {
         $scope.showMiniCart = false;
         $state.go('cart');
     };
 
     $scope.$on('cartUpdated', refreshCart);
+
+
+    // --- USER LOGIC ---
+    function loadUser() {
+        $scope.currentUser = AuthService.getCurrentUser();
+    }
+
+    // Khi controller khởi tạo
+    loadUser();
+
+    // Nghe event đăng nhập / đăng xuất
+    $rootScope.$on("userUpdated", loadUser);
+
+    // Logout
+    $scope.logout = function() {
+        AuthService.logout();
+        $scope.currentUser = null;
+        alert("Đăng xuất thành công!");
+        $state.go('home');
+    };
 });

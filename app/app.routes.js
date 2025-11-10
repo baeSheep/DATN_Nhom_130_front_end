@@ -17,7 +17,6 @@ app.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: 'app/pages/product-detail/product-detail.html',
             controller: "ProductDetailCtrl",
             controllerAs: "vm"
-
         })
         .state('cart', {
             url: '/cart',
@@ -30,9 +29,20 @@ app.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: 'app/pages/checkout/checkout.html',
             controller: "CheckoutCtrl"
         })
-        .state('login-register', {
+        
+        .state('login', {
             url: '/login',
-            templateUrl: 'app/pages/login-register/login-register.html',
-            controller: "LoginRegisterCtrl"
+            templateUrl: 'app/pages/auth/login.html',
+            controller: 'AuthCtrl'
+        })
+        .state('register', {
+            url: '/register',
+            templateUrl: 'app/pages/auth/register.html',
+            controller: 'AuthCtrl'
+        })
+        .state('forgot', {
+            url: '/forgot',
+            templateUrl: 'app/pages/auth/forgot.html',
+            controller: 'AuthCtrl'
         });
 });

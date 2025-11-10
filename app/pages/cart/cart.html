@@ -1,66 +1,61 @@
-<link rel="stylesheet" href="app/pages/cart/cart.css">
 <div class="container py-5" ng-controller="CartCtrl as vm">
 
     <h3 class="text-center fw-bold mb-5">GIỎ HÀNG CỦA BẠN</h3>
 
     <div class="row">
         <div class="col-lg-8">
-            <div class="cart-item-wrapper mb-4 p-3 border rounded"
-                 ng-repeat="item in vm.cart track by $index">
+            <div class="cart-item-wrapper mb-4 p-3 border rounded" ng-repeat="item in vm.cart track by $index">
+
+
+
 
                 <div class="d-flex justify-content-between">
                     <div class="d-flex">
-                        <img ng-src="{{item.product.image}}" width="100"
-                             class="rounded me-3">
+                        <img ng-src="{{item.product.image}}" width="100" class="rounded me-3">
                         <div>
                             <h6 class="fw-bold">{{item.product.name}}</h6>
+
 
                             <div class="d-flex gap-3 mb-2">
                                 <div>
                                     <p class="small text-muted mb-1">Size:</p>
-                                    <select class="form-select form-select-sm w-auto"
-                                            ng-model="item.size"
-                                            ng-options="s for s in item.product.sizes"
-                                            ng-change="updateSize($index, item.size)">
+                                    <select class="form-select form-select-sm w-auto" ng-model="item.size"
+                                        ng-options="s for s in item.product.sizes"
+                                        ng-change="updateSize($index, item.size)">
                                     </select>
                                 </div>
 
                                 <div>
                                     <p class="small text-muted mb-1">Màu sắc:</p>
-                                    <select class="form-select form-select-sm w-auto"
-                                            ng-model="item.color"
-                                            ng-change="updateColor($index, item.color)">
-                                        <option ng-repeat="color in item.product.colors" 
-                                                value="{{color.name}}"
-                                                ng-selected="item.color === color.name">
-                                            {{color.name}}
-                                        </option>
+                                    <select class="form-select form-select-sm w-auto" ng-model="item.color"
+                                        ng-options="c.name for c in item.product.colors"
+                                        ng-change="updateColor($index, item.color)">
                                     </select>
                                 </div>
                             </div>
 
 
                             <div class="d-flex align-items-center">
-                                <button class="btn btn-sm btn-outline-dark"
-                                        ng-click="vm.decreaseQty($index)">-</button>
-                                <input type="number" class="form-control qty-input mx-2"
-                                       ng-model="item.qty" min="1" style="width:60px;">
-                                <button class="btn btn-sm btn-outline-dark"
-                                        ng-click="vm.increaseQty($index)">+</button>
+                                <button class="btn btn-sm btn-outline-dark" ng-click="vm.decreaseQty($index)">-</button>
+                                <input type="number" class="form-control qty-input mx-2" ng-model="item.qty" min="1"
+                                    style="width:60px;">
+                                <button class="btn btn-sm btn-outline-dark" ng-click="vm.increaseQty($index)">+</button>
                             </div>
                         </div>
                     </div>
+
+
 
                     <div class="text-end">
                         <span class="text-danger fw-bold">
                             {{item.product.price * item.qty | currency:'₫':0}}
                         </span>
                         <br>
-                        <button class="btn btn-link text-danger p-0 mt-2"
-                                ng-click="vm.remove($index)"><i class="bi bi-x-lg"></i></button>
+                        <button class="btn btn-link text-danger p-0 mt-2" ng-click="vm.remove($index)">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -71,9 +66,8 @@
                 <p class="text-end fw-bold">
                     Tổng tiền: {{vm.total() | currency:'₫':0}}
                 </p>
-            <button class="btn btn-dark w-100" ui-sref="checkout">Thanh toán</button>
+                <button class="btn btn-dark w-100" ui-sref="checkout">Thanh toán</button>
             </div>
         </div>
-    </div>
-
+    </div>  
 </div>

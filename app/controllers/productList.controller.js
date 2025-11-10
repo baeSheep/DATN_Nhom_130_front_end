@@ -1,48 +1,68 @@
-app.controller("ProductListCtrl", function($scope, $http, CartService) {
-    // Initialize all required variables
+app.controller("ProductListCtrl", function($scope, ProductService, CartService) {
+    // --- KHỞI TẠO BIẾN ---
     $scope.currentPage = 1;
     $scope.itemsPerPage = 8;
     $scope.maxPagesToShow = 5;
-    $scope.totalPages = 0;
-    $scope.pages = [];
-    
-    // Filter and sort variables
-    $scope.selectedCategory = null;
-    $scope.selectedPriceRange = null;
-    $scope.sortOption = '';
     $scope.products = [];
     $scope.filteredProducts = [];
     $scope.displayedProducts = [];
+    $scope.totalPages = 0;
+    $scope.selectedCategory = null;
+    $scope.selectedPriceRange = null;
+    $scope.sortOption = '';
 
-    // Watch for changes in filters and pagination
-    $scope.$watchGroup(['selectedCategory', 'selectedPriceRange', 'currentPage', 'sortOption'], function() {
-        $scope.filterAndSortProducts();
-        $scope.updateDisplayedProducts();
-    });
+    // --- LẤY DỮ LIỆU TỪ BACKEND ---
+    ProductService.getAllProducts()
+        .then(function(response) {
+            console.log("Dữ liệu nhận từ API:", response.data);
+            $scope.products = response.data;
 
+            // Map dữ liệu backend -> format frontend
+            $scope.products = $scope.products.map(function(p) {
+                return {
+                    id: p.id || p.productId,
+                    name: p.name || p.productName,
+                    price: p.variants?.[0]?.price || 0,
+                    image: p.imageUrls && p.imageUrls.length > 0
+                        ? p.imageUrls[0]
+                        : "assets/img/no-image.png",
+                    category: p.category?.categoryName || "Khác",
+                    description: p.description || ""
+                };
+            });
+
+
+            $scope.filterAndSortProducts();
+            $scope.updateDisplayedProducts();
+        })
+        .catch(function(error) {
+            console.error("Lỗi khi gọi API sản phẩm:", error);
+        });
+
+    // --- LỌC VÀ SẮP XẾP ---
     $scope.filterAndSortProducts = function() {
-        // First, filter products
+        // Lọc sản phẩm
         $scope.filteredProducts = $scope.products.filter(function(product) {
-            // Category filter
+            // Lọc theo danh mục
             if ($scope.selectedCategory && product.category !== $scope.selectedCategory) {
                 return false;
             }
-            
-            // Price filter
+
+            // Lọc theo khoảng giá
             if ($scope.selectedPriceRange) {
-                if (product.price < $scope.selectedPriceRange.min || 
+                if (product.price < $scope.selectedPriceRange.min ||
                     product.price > $scope.selectedPriceRange.max) {
                     return false;
                 }
             }
-            
+
             return true;
         });
 
-        // Then, sort filtered products
+        // Sắp xếp
         if ($scope.sortOption) {
             $scope.filteredProducts.sort(function(a, b) {
-                switch($scope.sortOption) {
+                switch ($scope.sortOption) {
                     case 'priceAsc':
                         return a.price - b.price;
                     case 'priceDesc':
@@ -57,12 +77,24 @@ app.controller("ProductListCtrl", function($scope, $http, CartService) {
             });
         }
 
-        // Update pagination
-        $scope.totalPages = Math.ceil($scope.filteredProducts.length / $scope.itemsPerPage);
+        // Cập nhật tổng số trang (ít nhất 1 page nếu có items)
+        $scope.totalPages = $scope.filteredProducts.length === 0 ? 0 :
+                            Math.ceil($scope.filteredProducts.length / $scope.itemsPerPage);
+
+        // Nếu currentPage vượt, đặt về page hợp lệ
+        if ($scope.totalPages > 0 && $scope.currentPage > $scope.totalPages) {
+            $scope.currentPage = $scope.totalPages;
+        } else if ($scope.totalPages === 0) {
+            $scope.currentPage = 1;
+        }
+
         $scope.updatePagination();
+        $scope.updateDisplayedProducts();
     };
 
+    // --- PHÂN TRANG ---
     $scope.updateDisplayedProducts = function() {
+        if (!$scope.filteredProducts) { $scope.displayedProducts = []; return; }
         var startIndex = ($scope.currentPage - 1) * $scope.itemsPerPage;
         var endIndex = startIndex + $scope.itemsPerPage;
         $scope.displayedProducts = $scope.filteredProducts.slice(startIndex, endIndex);
@@ -70,10 +102,13 @@ app.controller("ProductListCtrl", function($scope, $http, CartService) {
 
     $scope.updatePagination = function() {
         $scope.pages = [];
-        var startPage = Math.max(1, $scope.currentPage - Math.floor($scope.maxPagesToShow / 2));
+        if ($scope.totalPages <= 0) return;
+
+        var half = Math.floor($scope.maxPagesToShow / 2);
+        var startPage = Math.max(1, $scope.currentPage - half);
         var endPage = Math.min($scope.totalPages, startPage + $scope.maxPagesToShow - 1);
-        
-        // Adjust startPage if we're near the end
+
+        // điều chỉnh startPage nếu endPage ko đủ maxPagesToShow
         if (endPage - startPage < $scope.maxPagesToShow - 1) {
             startPage = Math.max(1, endPage - $scope.maxPagesToShow + 1);
         }
@@ -84,25 +119,74 @@ app.controller("ProductListCtrl", function($scope, $http, CartService) {
     };
 
     $scope.changePage = function(page) {
-        if (page < 1 || page > $scope.totalPages) return;
+        if (page < 1 || page > ($scope.totalPages || 1)) return;
         $scope.currentPage = page;
+        $scope.updateDisplayedProducts();
+        $scope.updatePagination();
+        // Scroll lên đầu danh sách khi đổi trang (tuỳ chọn)
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Initial data load
-    $http.get("assets/js/data/products.json").then(function(res) {
-        $scope.products = res.data;
+    // Watch: nếu filter ui (category/price/sort) thay đổi -> cập nhật
+    $scope.$watchGroup(['selectedCategory','selectedPriceRange','sortOption'], function() {
+        $scope.currentPage = 1;
         $scope.filterAndSortProducts();
-        $scope.updateDisplayedProducts(); // Make sure to update displayed products after loading
     });
 
-    // Add to cart
-    $scope.addQuick = function(p) {
-        CartService.addToCart(p, 1, null);
-        alert("Đã thêm sản phẩm vào giỏ hàng");
-    };
+    // Theo dõi thay đổi để tự động lọc và cập nhật
+    $scope.$watchGroup(['selectedCategory', 'selectedPriceRange', 'currentPage', 'sortOption'], function() {
+        $scope.filterAndSortProducts();
+        $scope.updateDisplayedProducts();
+    });
 
-    $scope.addQuick = function(p) {
-        CartService.addToCart(p, 1, null);
-        alert("Đã thêm sản phẩm vào giỏ hàng");
-    };
+    // --- GIỎ HÀNG ---
+//     $scope.add = (product) => {
+//     if (!product.variants || product.variants.length === 0) {
+//         alert("Sản phẩm này chưa có variant");
+//         return;
+//     }
+
+//     const variant = product.variants[0]; // variant object
+//     CartService.addToCart(variant.variantId, 1).then(() => {
+//         alert("Đã thêm vào giỏ hàng!");
+//     }).catch(err => {
+//         console.error(err);
+//         alert("Lỗi thêm giỏ!");
+//     });
+// };
+
+$scope.addQuick = function(product) {
+    // QUAN TRỌNG: Phải load full product detail để có variants
+    if (!product.id) {
+        alert("Sản phẩm không hợp lệ");
+        return;
+    }
+
+    ProductService.getProductById(product.id)
+        .then(function(fullProduct) {
+            if (!fullProduct.variants || fullProduct.variants.length === 0) {
+                alert("Sản phẩm này chưa có biến thể");
+                return;
+            }
+
+            const firstVariant = fullProduct.variants[0];
+            console.log("Adding variant:", firstVariant);
+
+            return CartService.addToCart(firstVariant, 1);
+        })
+        .then(() => {
+            alert("✅ Đã thêm vào giỏ hàng!");
+        })
+        .catch(err => {
+            console.error("Lỗi add to cart:", err);
+            alert("❌ Không thể thêm vào giỏ hàng");
+        });
+};
+
+
+
+    // $scope.selectedCategory = function(category) {
+    //     $scope.selectedCategory = category.id; // hoặc category.key nếu bạn dùng dạng key
+    //     $scope.filterAndSortProducts();
+    // };
 });

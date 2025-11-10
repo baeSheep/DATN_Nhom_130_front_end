@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="app/pages/auth/auth.css">  
+<div class="container py-5">
+  <div class="auth-box mx-auto shadow-sm p-4 rounded text-center" style="max-width: 420px;">
+    <h5 class="fw-bold mb-4">Quên mật khẩu</h5>
+
+    <input type="email" class="form-control mb-3" placeholder="Email" ng-model="user.email">
+
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-outline-secondary" ui-sref="login">Hủy</button>
+      <button class="btn btn-dark" ng-click="resetPassword()">Đặt lại mật khẩu</button>
+    </div>
+  </div>
+</div>

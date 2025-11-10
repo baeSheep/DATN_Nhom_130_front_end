@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="app/pages/product-detail/product-detail.css">
-<div ng-controller="ProductDetailCtrl" class="product-detail-page" ng-if="vm.product">
+<div ng-controller="ProductDetailCtrl as vm" class="product-detail-page" ng-if="vm.product.id">
   
   <!-- Breadcrumb -->
   <div class="container py-3">
@@ -9,7 +9,7 @@
           <a ui-sref="home" class="text-decoration-none text-dark">Trang chủ</a>
         </li>
         <li class="breadcrumb-item">
-          <a ui-sref="product-list" class="text-decoration-none text-dark">{{vm.product.category}}</a>
+          <a ui-sref="product-list" class="text-decoration-none text-dark">{{vm.product.category.categoryName}}</a>
         </li>
         <li class="breadcrumb-item active" aria-current="page">{{vm.product.name}}</li>
       </ol>
@@ -74,23 +74,23 @@
           </div>
 
           <!-- Color Select -->
-          <div class="product-option mb-4" ng-if="vm.product.colors">
-            <label class="option-label d-block mb-2">
-              <span class="fw-semibold">Màu sắc:</span>
-              <span class="text-muted ms-1">{{vm.selectedColor}}</span>
-            </label>
-            <div class="color-options d-flex gap-2">
-              <div class="color-item" 
-                   ng-repeat="color in vm.product.colors"
-                   ng-class="{active: vm.selectedColor === color.name}"
-                   ng-click="vm.selectColor(color)">
-                <div class="color-swatch rounded-circle" 
-                     ng-style="{'background-color': color.hex}"
-                     title="{{color.name}}">
+            <div class="product-option mb-4" ng-if="vm.product.colors">
+              <label class="option-label d-block mb-2">
+                <span class="fw-semibold">Màu sắc:</span>
+                <span class="text-muted ms-1">{{vm.selectedColor}}</span>
+              </label>
+              <div class="color-options d-flex gap-2">
+                <div class="color-item" 
+                    ng-repeat="color in vm.product.colors"
+                    ng-class="{active: vm.selectedColor === color.name}"
+                    ng-click="vm.selectColor(color)">
+                  <div class="color-swatch rounded-circle" 
+                      ng-style="{'background-color': color.color_code}"
+                      title="{{color.name}}">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
           <!-- Size Select -->
           <div class="product-option mb-4">

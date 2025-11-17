@@ -1,0 +1,61 @@
+<div class="page-content-wrapper">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="page-title-box">
+                    <div class="btn-group float-right">
+                        <ol class="breadcrumb hide-phone p-0 m-0">
+                            <li class="breadcrumb-item">
+                                <a href="#">Ovina</a>
+                            </li>
+                            <li class="breadcrumb-item active">Quản Lý Đơn Hàng</li>
+                        </ol>
+                    </div>
+                    <h4 class="page-title">Quản Lý Đơn Hàng</h4>
+                </div>
+            </div>
+        </div>
+        <div class="cart-table table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mã Đơn Hàng</th>
+                        <th>Mã Khách Hàng</th>
+                        <th>Mã Sản Phẩm</th>
+                        <th>Ngày Đặt</th>
+                        <th>Ngày Giao Dự Kiến</th>
+                        <th>Địa Chỉ</th>
+                        <th>Trạng Thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- <tr th:each="detail:*{orderDetails}" th:object="${detail}">
+													<td class="align-middle price">[[*{product.id}]]</td>
+													<td class="align-middle text-start">[[*{product.name}]]</td>
+													<td class="align-middle price">$[[*{#numbers.formatDecimal(price,0,'COMMA',2,'POINT')}]]</td>
+													<td class="align-middle">[[*{quantity}]]</td>
+													<td class="align-middle price">$[[*{#numbers.formatDecimal(price*quantity,0,'COMMA',2,'POINT')}]]</td>
+												</tr> -->
+                    <tr th:each="detail:*{orderDetails}" th:object="${detail}">
+                        <td class="align-middle price">123</td>
+                        <td class="align-middle text-start"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle price"></td>
+                    </tr>
+                    <tr th:each="detail:*{orderDetails}" th:object="${detail}">
+                        <td class="align-middle price">123</td>
+                        <td class="align-middle text-start"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle price"></td>
+                        <td class="align-middle price"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,20 +1,15 @@
-app.service("AuthService", function($http, $rootScope) {
+app.service("AuthService", function($http, $rootScope, $q) {
     const API_URL = "http://localhost:8080/api/auth";
 
     // Đăng nhập
     this.login = function(email, password) {
-        return $http.post(`${API_URL}/login`, {
-            email: email,
-            password: password
-        }).then(function(response) {
-            const user = response.data;
-            localStorage.setItem("user", JSON.stringify(user));
-
-            // Phát tín hiệu để header và các controller khác biết user đã đăng nhập
-            $rootScope.$emit("userUpdated");
-
-            return response;
-        });
+        return $http.post(`${API_URL}/login`, { email, password })
+            .then(response => {
+                const user = response.data;
+                localStorage.setItem("user", JSON.stringify(user));
+                $rootScope.$emit("userUpdated"); // header & controller khác cập nhật
+                return response;
+            });
     };
 
     // Đăng ký
@@ -24,7 +19,7 @@ app.service("AuthService", function($http, $rootScope) {
 
     // Quên mật khẩu (mock)
     this.forgotPassword = function(email) {
-        return new Promise((resolve) => {
+        return new Promise(resolve => {
             console.log("Mock gửi yêu cầu quên mật khẩu tới:", email);
             resolve({ data: "OK" });
         });
@@ -36,9 +31,11 @@ app.service("AuthService", function($http, $rootScope) {
         $rootScope.$emit("userUpdated");
     };
 
-    // Lấy user hiện tại
+    // Lấy user hiện tại (trả về Promise)
     this.getCurrentUser = function() {
-        const user = localStorage.getItem("user");
-        return user ? JSON.parse(user) : null;
-    };
+    const user = localStorage.getItem("user");
+    if (!user) return null;
+    return JSON.parse(user); // trả về cả userId + token
+};
+
 });

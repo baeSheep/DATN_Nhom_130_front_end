@@ -1,0 +1,14 @@
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: #0d6efd;
+}
+
+.order-box {
+    background: #f7f9fc;
+    border: 1px solid #eef1f6;
+    padding: 20px;
+}

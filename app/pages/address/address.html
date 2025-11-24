@@ -1,0 +1,74 @@
+<link rel="stylesheet" href="app/pages/address/address.css">
+<div class="container py-4">
+<div class="row g-4">
+
+
+<!-- LEFT: Danh sách + Preview -->
+<div class="col-md-6">
+ <a ui-sref="profile" class="text-decoration-none small"><i class="bi bi-arrow-left"></i> Quay lại</a>
+
+<div ng-repeat="ad in addresses" 
+     ng-class="{active: selected.addressId === ad.addressId}" 
+     ng-click="select(ad)" style="cursor: pointer;">
+    {{ ad.receiverName }}
+    <small ng-if="ad.isDefault">(Mặc định)</small>
+    <i class="bi bi-pencil" ng-click="edit(ad); $event.stopPropagation()" style="cursor:pointer;"></i>
+    <i class="bi bi-x-lg text-danger" ng-click="remove(ad.addressId); $event.stopPropagation()"></i>
+</div>
+
+
+
+<div class="panel-box mt-4 shadow">
+<h5 class="mb-4 fw-bold">{{ selected.receiverName }}</h5>
+<p><strong>Địa chỉ:</strong><br>
+{{ selected.detailAddress }}, {{ selected.ward }}, {{ selected.district }}, {{ selected.province }}
+</p>
+<p><strong>Số điện thoại:</strong> {{ selected.phone }}</p>
+</div>
+</div>
+
+
+<!-- RIGHT: Form nhập địa chỉ -->
+<div class="col-md-6">
+<div class="px-3 py-2 mb-3 d-inline-block rounded">NHẬP ĐỊA CHỈ MỚI</div>
+
+
+<form ng-submit="save()" class="shadow p-4 bg-white rounded">
+<input type="text" class="form-control mb-2" placeholder="Tên người nhận"
+ng-model="form.receiverName" required>
+
+
+<input type="text" class="form-control mb-2" placeholder="Số điện thoại"
+ng-model="form.phone" required>
+
+
+<input type="text" class="form-control mb-2" placeholder="Tỉnh/Thành phố"
+ng-model="form.province" required>
+
+
+<input type="text" class="form-control mb-2" placeholder="Quận/Huyện"
+ng-model="form.district" required>
+
+
+<input type="text" class="form-control mb-2" placeholder="Phường/Xã"
+ng-model="form.ward">
+
+
+<input type="text" class="form-control mb-3" placeholder="Địa chỉ cụ thể"
+ng-model="form.detailAddress" required>
+
+
+<div class="form-check mb-3">
+<input class="form-check-input" type="checkbox" ng-model="form.isDefault">
+<label class="form-check-label">Đặt làm địa chỉ mặc định</label>
+</div>
+
+
+<button class="btn btn-dark px-4">LƯU</button>
+<span class="ms-3 text-danger" style="cursor:pointer" ng-click="cancel()">Hủy</span>
+</form>
+</div>
+
+
+</div>
+</div>

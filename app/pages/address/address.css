@@ -1,0 +1,16 @@
+.address-item {
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+.address-item.active {
+    background: #e8f0ff;
+}
+
+.panel-box {
+    background: #f1f5fb;
+    padding: 35px;
+    min-height: 500px;
+    border-radius: 4px;
+}

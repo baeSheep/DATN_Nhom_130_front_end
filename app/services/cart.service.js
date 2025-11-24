@@ -2,10 +2,12 @@ app.service("CartService", function($http, $rootScope, AuthService) {
     const BASE_API = "http://localhost:8080/api/cart";
     let cachedCart = [];
 
+    // --- Thông báo cập nhật cart ---
     function notifyUpdate() {
-        $rootScope.$broadcast("cartUpdated");
+        $rootScope.$broadcast("cartUpdated", cachedCart);
     }
 
+    // --- Lấy userId từ AuthService ---
     function getCurrentUserId() {
         const user = AuthService.getCurrentUser();
         if (!user) {
@@ -21,6 +23,7 @@ app.service("CartService", function($http, $rootScope, AuthService) {
         return userId;
     }
 
+    // --- Load cart từ backend ---
     this.loadCart = function() {
         const userId = getCurrentUserId();
         if (!userId) return Promise.resolve([]);
@@ -28,15 +31,18 @@ app.service("CartService", function($http, $rootScope, AuthService) {
         return $http.get(`${BASE_API}/${userId}`)
             .then(res => {
                 cachedCart = Array.isArray(res.data) ? res.data : (res.data.items || []);
+                notifyUpdate();
                 return cachedCart;
             })
             .catch(err => {
                 console.error("❌ Lỗi load cart:", err);
                 cachedCart = [];
+                notifyUpdate();
                 return [];
             });
     };
 
+    // --- Thêm vào cart ---
     this.addToCart = function(variant, qty = 1) {
         const userId = getCurrentUserId();
         if (!userId) {
@@ -55,7 +61,7 @@ app.service("CartService", function($http, $rootScope, AuthService) {
             .then(res => {
                 cachedCart = res.data.items || [];
                 notifyUpdate();
-                return res.data;
+                return cachedCart;
             })
             .catch(err => {
                 console.error("❌ Lỗi addToCart:", err);
@@ -64,6 +70,7 @@ app.service("CartService", function($http, $rootScope, AuthService) {
             });
     };
 
+    // --- Xóa item ---
     this.removeItem = function(cartItemId) {
         return $http.delete(`${BASE_API}/delete/${cartItemId}`)
             .then(() => this.loadCart())
@@ -73,6 +80,7 @@ app.service("CartService", function($http, $rootScope, AuthService) {
             });
     };
 
+    // --- Cập nhật số lượng ---
     this.updateQty = function(cartItemId, quantity) {
         if (quantity < 1) return Promise.resolve();
         return $http.put(`${BASE_API}/update`, { cartItemId, quantity })
@@ -83,6 +91,24 @@ app.service("CartService", function($http, $rootScope, AuthService) {
             });
     };
 
+    // --- Reset cart sau checkout ---
+    this.clearCart = function() {
+        const userId = getCurrentUserId();
+        if (!userId) return Promise.resolve([]);
+
+        return $http.delete(`${BASE_API}/clear/${userId}`)
+            .then(() => {
+                cachedCart = [];
+                notifyUpdate();
+                return cachedCart;
+            })
+            .catch(err => {
+                console.error("❌ Error clearing cart:", err);
+                throw err;
+            });
+    };
+
+    // --- Getter ---
     this.getCart = () => cachedCart;
     this.getCount = () => cachedCart.reduce((t, i) => t + (i.quantity || 0), 0);
     this.getSubtotal = () => cachedCart.reduce((t, i) => t + (i.price * i.quantity), 0);

@@ -44,5 +44,17 @@ app.config(function ($stateProvider, $urlRouterProvider) {
             url: '/forgot',
             templateUrl: 'app/pages/auth/forgot.html',
             controller: 'AuthCtrl'
+        })
+        .state('profile', {
+            url: '/profile',
+            templateUrl: 'app/pages/profile/profile.html',
+            controller: 'ProfileCtrl'
+        })
+        .state('address', {
+            url: '/address',
+            templateUrl: 'app/pages/address/address.html',
+            controller: 'AddressCtrl'
         });
+
+
 });

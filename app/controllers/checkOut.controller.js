@@ -1,80 +1,109 @@
-app.controller("CheckoutCtrl", function($scope, $state, CartService) {
-    // Initialize variables
-    $scope.cartItems = CartService.getCart();
-    $scope.couponCode = '';
+app.controller("CheckoutCtrl", function($scope, $http, $location, AuthService, CartService) {
+    $scope.cartItems = [];
+    $scope.subtotal = 0;
     $scope.discount = 0;
-    $scope.shippingFee = 30000; // Default shipping fee
-    
-    // Calculate subtotal from cart items
-    $scope.subtotal = $scope.cartItems.reduce(function(total, item) {
-        return total + (item.product.price * item.qty);
-    }, 0);
+    $scope.shippingFee = 30000;
+    $scope.total = 0;
+    $scope.userAddresses = [];
+    $scope.selectedAddressId = null;
+    $scope.useNewAddress = false;
+    $scope.order = { customer: {}, payment: {} };
 
-    // Watch for changes in discount and shipping fee to update total
-    $scope.$watchGroup(['subtotal', 'discount', 'shippingFee'], function() {
-        $scope.total = $scope.subtotal + $scope.shippingFee - $scope.discount;
-    });
-
-    // Check if cart is empty and redirect if it is
-    if ($scope.cartItems.length === 0) {
-        $state.go('cart');
+    // 1. Lấy user
+    $scope.currentUser = AuthService.getCurrentUser();
+    if (!$scope.currentUser) {
+        alert("Bạn chưa đăng nhập!");
+        $location.path('/login');
         return;
     }
 
-    $scope.order = {
-        customer: {},
-        payment: {
-            method: 'cod' // Default payment method
-        },
-        items: $scope.cartItems,
-        subtotal: $scope.subtotal,
-        shipping: $scope.shippingFee,
-        discount: $scope.discount,
-        total: $scope.total
-    };
+    const config = { headers: { 'Authorization': $scope.currentUser.token } };
 
-    // Apply coupon code
+    // 2. Load cart từ BE
+    CartService.loadCart().then(cart => {
+        $scope.cartItems = cart;
+        $scope.subtotal = CartService.getSubtotal();
+        calcTotal();
+    });
+
+    // 3. Lấy địa chỉ user
+    $http.get(`http://localhost:8080/api/addresses/user/${$scope.currentUser.userId}`, config)
+        .then(res => {
+            $scope.userAddresses = res.data || [];
+            if ($scope.userAddresses.length > 0) {
+                $scope.selectedAddressId = $scope.userAddresses[0].addressId;
+                $scope.useNewAddress = false;
+            } else {
+                $scope.useNewAddress = true;
+            }
+        })
+        .catch(err => console.error("Lỗi tải địa chỉ:", err));
+
+    // 4. Tính tổng
+    function calcTotal() {
+        $scope.total = ($scope.subtotal || 0) + ($scope.shippingFee || 0) - ($scope.discount || 0);
+    }
+
+    // 5. Áp coupon
     $scope.applyCoupon = function() {
         if (!$scope.couponCode) return;
-        
-        // Example coupon logic (replace with your actual coupon system)
-        if ($scope.couponCode.toUpperCase() === 'SALE10') {
-            $scope.discount = $scope.subtotal * 0.1;
-            alert('Áp dụng mã giảm giá thành công!');
-        } else {
-            $scope.discount = 0;
-            alert('Mã giảm giá không hợp lệ!');
-        }
-        $scope.couponCode = '';
+        $http.get(`http://localhost:8080/api/discount/apply/${$scope.couponCode}`, config)
+            .then(res => {
+                $scope.discount = res.data.discountValue || 0;
+                calcTotal();
+            })
+            .catch(() => alert("Mã giảm giá không hợp lệ"));
     };
 
-    // Calculate shipping fee based on subtotal
-    function updateShippingFee() {
-        if ($scope.subtotal >= 500000) {
-            $scope.shippingFee = 0; // Free shipping for orders over 500,000đ
-        }
-    }
-    updateShippingFee();
+    // 6. Chọn địa chỉ
+    $scope.toggleAddressType = function(useNew) {
+        $scope.useNewAddress = useNew;
+    };
 
-    // Submit order
+    // 7. Submit order
     $scope.submitOrder = function() {
-        if (!$scope.order.customer.name || !$scope.order.customer.phone || !$scope.order.customer.address) {
-            alert('Vui lòng điền đầy đủ thông tin giao hàng!');
+        if (!$scope.cartItems.length) {
+            alert("Giỏ hàng trống!");
             return;
         }
 
-        // Add order date and status
-        $scope.order.date = new Date();
-        $scope.order.status = 'pending';
-        
-        // Here you would typically send the order to your backend
-        console.log('Order submitted:', $scope.order);
-        
-        // Show success message
-        alert('Đặt hàng thành công! Cảm ơn quý khách đã mua hàng.');
-        
-        // Clear cart and redirect to home page
-        CartService.clearCart();
-        $state.go('home');
+        const data = {
+            userId: $scope.currentUser.userId,
+            addressId: $scope.useNewAddress ? null : $scope.selectedAddressId,
+            customerName: $scope.useNewAddress ? $scope.order.customer.name : null,
+            customerEmail: $scope.useNewAddress ? $scope.order.customer.email : null,
+            customerPhone: $scope.useNewAddress ? $scope.order.customer.phone : null,
+            detailAddress: $scope.useNewAddress ? $scope.order.customer.address : null,
+            province: $scope.useNewAddress ? $scope.order.customer.city : null,
+            district: $scope.useNewAddress ? $scope.order.customer.district : null,
+            ward: $scope.useNewAddress ? $scope.order.customer.ward : null,
+            couponCode: $scope.couponCode || null,
+            paymentMethod: ($scope.order.payment.method || "COD").toUpperCase(),
+            items: $scope.cartItems.map(i => ({
+                variantId: i.variantId,
+                quantity: i.quantity,
+                unitPrice: i.price
+            }))
+        };
+
+        $http.post("http://localhost:8080/api/checkout", data, config)
+            .then(res => {
+                alert("Đặt hàng thành công!");
+
+                // --- Xóa cart BE + FE ---
+                $http.delete(`http://localhost:8080/api/cart/clear/${$scope.currentUser.userId}`, config)
+                    .then(() => {
+                        $scope.cartItems = [];
+                        $scope.subtotal = 0;
+                        $scope.discount = 0;
+                        $scope.total = 0;
+                        CartService.loadCart();
+                        $location.path("/order-success/" + res.data.orderId);
+                    });
+            })
+            .catch(err => {
+                console.error(err);
+                alert(err.data?.message || "Lỗi khi đặt hàng");
+            });
     };
 });

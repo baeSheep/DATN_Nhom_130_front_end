@@ -1,17 +1,48 @@
 <link rel="stylesheet" href="app/pages/checkout/checkout.css">
+
 <div class="container py-5" ng-controller="CheckoutCtrl">
     <div class="row">
-
         <!-- Left: Shipping Info -->
         <div class="col-lg-8">
             <h4 class="mb-4 fw-bold">Thông tin giao hàng</h4>
 
-            <form novalidate class="shipping-form">
+            <!-- Chọn địa chỉ đã lưu -->
+            <div class="mb-4" ng-if="userAddresses.length > 0">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="addressType" 
+                           id="saved-address" ng-model="useNewAddress" ng-value="false"
+                           ng-change="toggleAddressType(false)">
+                    <label class="form-check-label fw-bold" for="saved-address">
+                        Chọn từ địa chỉ đã lưu
+                    </label>
+                </div>
+                
+                <select class="form-select mt-2" ng-model="selectedAddressId" 
+                        ng-disabled="useNewAddress">
+                    <option ng-repeat="addr in userAddresses" value="{{addr.addressId}}">
+                        {{addr.receiverName}} - {{addr.phone}} - {{addr.detailAddress}}, {{addr.ward}}, {{addr.district}}, {{addr.province}}
+                    </option>
+                </select>
+            </div>
 
+            <!-- Địa chỉ mới -->
+            <div class="mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="addressType" 
+                           id="new-address" ng-model="useNewAddress" ng-value="true"
+                           ng-change="toggleAddressType(true)">
+                    <label class="form-check-label fw-bold" for="new-address">
+                        Địa chỉ mới
+                    </label>
+                </div>
+            </div>
+
+            <!-- Form địa chỉ mới -->
+            <form novalidate class="shipping-form" ng-if="useNewAddress">
                 <div class="row mb-3">
                     <div class="col">
-                        <label class="form-label">Họ và tên</label>
-                        <input type="text" class="form-control" ng-model="order.customer.name">
+                        <label class="form-label">Họ và tên *</label>
+                        <input type="text" class="form-control" ng-model="order.customer.name" required>
                     </div>
                     <div class="col">
                         <label class="form-label">Email</label>
@@ -20,48 +51,47 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Số điện thoại</label>
-                    <input type="text" class="form-control" ng-model="order.customer.phone">
+                    <label class="form-label">Số điện thoại *</label>
+                    <input type="text" class="form-control" ng-model="order.customer.phone" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Địa chỉ</label>
-                    <input type="text" class="form-control" ng-model="order.customer.address">
+                    <label class="form-label">Địa chỉ *</label>
+                    <input type="text" class="form-control" ng-model="order.customer.address" required>
                 </div>
 
                 <div class="row mb-4">
                     <div class="col">
                         <input type="text" class="form-control" placeholder="Tỉnh / Thành"
-                            ng-model="order.customer.city">
+                               ng-model="order.customer.city">
                     </div>
                     <div class="col">
                         <input type="text" class="form-control" placeholder="Quận / Huyện"
-                            ng-model="order.customer.district">
+                               ng-model="order.customer.district">
                     </div>
                     <div class="col">
                         <input type="text" class="form-control" placeholder="Phường / Xã"
-                            ng-model="order.customer.ward">
+                               ng-model="order.customer.ward">
                     </div>
                 </div>
-
-                <h5 class="fw-bold ">Phương thức thanh toán</h5>
-
-                <div class="payment-option">
-                    <input type="radio" name="paymentMethod" ng-model="order.payment.method" value="cod" id="pay-cod">
-                    <label for="pay-cod">Thanh toán khi giao hàng (COD)</label>
-                </div>
-
-                <div class="payment-option mb-4">
-                    <input type="radio" name="paymentMethod" ng-model="order.payment.method" value="bank" id="pay-bank">
-                    <label for="pay-bank">Chuyển khoản qua ngân hàng</label>
-                </div>
-
             </form>
+
+            <!-- Payment Method -->
+            <h5 class="fw-bold">Phương thức thanh toán</h5>
+            <div class="form-check mb-2">
+                <input type="radio" class="form-check-input" name="paymentMethod" 
+                       ng-model="order.payment.method" value="COD" id="pay-cod">
+                <label class="form-check-label" for="pay-cod">Thanh toán khi giao hàng (COD)</label>
+            </div>
+            <div class="form-check mb-4">
+                <input type="radio" class="form-check-input" name="paymentMethod" 
+                       ng-model="order.payment.method" value="BANK" id="pay-bank">
+                <label class="form-check-label" for="pay-bank">Chuyển khoản qua ngân hàng</label>
+            </div>
 
             <button class="btn btn-dark px-5 mt-2" ng-click="submitOrder()" style="float: right;">
                 Hoàn tất đơn hàng
             </button>
-
         </div>
 
         <!-- Right: Order Summary -->
@@ -71,18 +101,18 @@
 
                 <div class="mb-3" ng-repeat="item in cartItems">
                     <div class="d-flex align-items-start gap-2 mb-2">
-                        <img ng-src="{{item.product.image}}" alt="{{item.product.name}}" 
+                        <img ng-src="{{item.imageUrl}}" alt="{{item.productName}}" 
                              class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
                         <div class="flex-grow-1">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <div class="fw-semibold">{{item.product.name}}</div>
+                                    <div class="fw-semibold">{{item.productName}}</div>
                                     <div class="text-muted small">
-                                        Size: {{item.size}} | Số lượng: {{item.qty}}
+                                        Size: {{item.size}} | Số lượng: {{item.quantity}}
                                     </div>
                                 </div>
                                 <div class="text-end">
-                                    <div>{{item.product.price * item.qty | currency:"":0}}đ</div>
+                                    <div>{{item.price * item.quantity | currency:"":0}}đ</div>
                                 </div>
                             </div>
                         </div>
@@ -101,7 +131,7 @@
 
                 <div class="d-flex justify-content-between mb-2">
                     <span class="text-muted">Phí vận chuyển:</span>
-                    <span>{{shippingFee || 0 | currency:"":0}}đ</span>
+                    <span>{{shippingFee | currency:"":0}}đ</span>
                 </div>
 
                 <div class="d-flex justify-content-between mb-2" ng-if="discount > 0">
@@ -117,6 +147,5 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>

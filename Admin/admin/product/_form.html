@@ -13,7 +13,7 @@
 				<label class="form-label">Tên Sản Phẩm</label>
 				<input type="text" class="form-control" ng-model="form.productName" placeholder="Enter name">
 			</div>
-			<div class="form-group row">
+			<!-- <div class="form-group row">
 				<label class="form-label">Giá Sản Phẩm</label>
 				<div class="input-group">
 					<div class="input-group-prepend">
@@ -21,25 +21,46 @@
 					</div>
 					<input type="number" class="form-control" ng-model="form.variants[0].price" placeholder="Enter price">
 				</div>
-			</div>
+			</div> -->
+			<div class="form-group row">
+                <label class="form-label">Slug</label>
+                <input type="text" class="form-control" ng-model="form.slug">
+            </div>
+
 			<div class="form-group row">
 				<label class="form-label">Loại Sản Phẩm</label>
-				<select ng-model="form.category.categoryId" class="custom-select">
-					<option ng-repeat="c in cates" ng-value="c.categoryId">{{c.categoryName}}</option>
+				<select ng-model="form.categoryId"
+						ng-change="loadSubcategories()"
+						class="custom-select"
+						ng-options="c.categoryId as c.categoryName for c in cates">
+					<option value="">-- chọn danh mục --</option>
 				</select>
 			</div>
+			<div class="form-group row">
+				<label class="form-label">Loại Sản Phẩm Con</label>
+				<select ng-model="form.subcategoryId"
+						class="custom-select"
+						ng-options="s.subcategoryId as s.subcategoryName for s in subcates">
+					<option value="">-- chọn danh mục con --</option>
+				</select>
+			</div>
+
+
 			<div class="form-group row">
 				<label class="form-label">Mô Tả</label>
 				<textarea ng-model="form.description" class="form-control" placeholder="Nhập mô tả sản phẩm"></textarea>
 			</div>
 
-			<div class="form-group mb-3">
-				<label>Ảnh sản phẩm</label>
-				<input type="file" multiple onchange="angular.element(this).scope().imageChanged(this.files)">
-				<div class="mt-2 d-flex flex-wrap">
-					<img ng-repeat="img in form.imageUrls" ng-src="{{img}}" class="me-2 mb-2" width="100">
-				</div>
-    		</div>
+			<!-- Trạng thái -->
+            <div class="form-group row">
+                <label class="form-label">Trạng Thái</label>
+                <select ng-model="form.status" class="custom-select">
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                </select>
+            </div>
+
+			<!-- Ảnh sản phẩm -->
 			<div class="form-group row">
 				<label class="form-label">Ảnh</label>
 				<div class="custom-file">
@@ -49,14 +70,26 @@
 					<label class="custom-file-label">Choose file</label>
 				</div>
 				<div class="mt-2 d-flex flex-wrap">
-					<img ng-repeat="img in form.imageUrls" ng-src="{{img}}" class="me-2 mb-2" width="100">
+					<img ng-repeat="img in form.imageUrls" ng-src="{{img.imageUrl}}" class="me-2 mb-2 position-relative" width="100">
 				</div>
 			</div>
-			<div class="form-group row">
+
+			<div class="form-group">
+				<label>Ảnh sản phẩm</label>
+				<input type="file" multiple onchange="angular.element(this).scope().imageChanged(this.files)">
+				<div class="mt-2 d-flex flex-wrap">
+					<div ng-repeat="img in form.imageUrls" class="me-2 mb-2 position-relative">
+						<img ng-src="{{'uploads/' + img.imageUrl}}" width="100">
+						<input type="radio" ng-model="form.primaryImage" ng-value="img.imageUrl"> Chính
+					</div>
+				</div>
+			</div>
+
+			<!-- <div class="form-group row">
 				<label class="form-label">Ngày Tạo</label>
 				<input type="date" class="form-control" ng-model="form.createDate" placeholder="2022-01-01">
-			</div>
-			<div class="form-group row">
+			</div> -->
+			<!-- <div class="form-group row">
 				<label class="col-md-2 px-0 control-label">Trạng Thái</label>
 				<div class="col-md-10">
 					<div class="form-check-inline pr-3">
@@ -74,23 +107,27 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 			<h5>Biến thể sản phẩm</h5>
     <table class="table table-bordered">
       <thead>
         <tr>
+		  <th>Sku</th>
           <th>Màu</th>
           <th>Size</th>
           <th>Giá</th>
+		  <th>Cost Price</th>
           <th>Tồn kho</th>
           <th>Hành động</th>
         </tr>
       </thead>
       <tbody>
         <tr ng-repeat="v in form.variants">
+		  <td><input class="form-control" ng-model="v.sku"></td>
           <td><input class="form-control" ng-model="v.color"></td>
           <td><input class="form-control" ng-model="v.size"></td>
           <td><input class="form-control" ng-model="v.price" type="number"></td>
+		  <td><input class="form-control" ng-model="v.costPrice" type="number"></td>
           <td><input class="form-control" ng-model="v.stock" type="number"></td>
           <td><button class="btn btn-danger btn-sm" ng-click="removeVariant($index)">X</button></td>
         </tr>
@@ -109,7 +146,7 @@
 	<button ng-click="update()" class="btn btn-success">
 		<i class="far fa-save"></i> Update
 	</button>
-	<button ng-click="delete(form)" class="btn btn-danger">
+	<button ng-click="delete(form.productId)" class="btn btn-danger">
 		<i class="fas fa-trash"></i> Delete
 	</button>
 	<button ng-click="reset()" class="btn btn-secondary">

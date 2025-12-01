@@ -54,7 +54,7 @@ app.config(function ($stateProvider, $urlRouterProvider) {
             url: '/address',
             templateUrl: 'app/pages/address/address.html',
             controller: 'AddressCtrl'
-        });
+        })
 
 
 });

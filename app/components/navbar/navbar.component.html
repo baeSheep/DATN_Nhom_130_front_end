@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="app/components/navbar/navbar.component.css">
 <link rel="stylesheet" href="app/pages/cart/cart.css">
-<nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm" ng-controller="HeaderCtrl">
     <div class="container">
         <a class="navbar-brand" ui-sref="home">
             <img src="assets/images/logo.png" alt="Shop Logo" height="32">
@@ -11,18 +11,31 @@
         </button>
 
         <div class="collapse navbar-collapse justify-content-center" id="navMenu">
-            <ul class="navbar-nav mb-2 mb-lg-0 gap-4">
-                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: null})">All</a></li>
-                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Topwear'})">Tops</a></li>
-                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Bottomwear'})">Bottoms</a>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" ng-class="{active: !$state.params.category}"
+                        ui-sref="product-list({category: null})">
+                        All
+                    </a>
                 </li>
-                <li class="nav-item"><a class="nav-link" ui-sref="product-list({category: 'Outerwear'})">Outerwear</a>
+
+                <!-- Loop categories -->
+                <li class="nav-item dropdown" ng-repeat="cat in categories">
+                    <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        {{cat.categoryName}}
+                    </a>
+
                 </li>
-                <li class="nav-item"><a class="nav-link"
-                        ui-sref="product-list({category: 'Accessories'})">Accessories</a></li>
-                <li class="nav-item"><a class="nav-link text-danger" ui-sref="product-list({sale: true})">Sale</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" ng-class="{active: !$state.params.category}"
+                        ui-sref="product-list({category: null})" style="color: red; font-weight: bold;">
+                        Sale
+                    </a>
+                </li>
             </ul>
         </div>
+
+
 
         <div class="d-flex align-items-center gap-3 fs-5">
             <div ng-controller="SearchCtrl" class="position-relative">
@@ -62,77 +75,67 @@
                     </div>
                 </div>
             </div>
-            <!-- <a ui-sref="login-register" class="text-dark" style="cursor: pointer; text-decoration: none;">
-                <i class="bi bi-person"></i>
-            </a> -->
-            <!-- <a ui-sref="cart" class="position-relative" style="cursor: pointer; text-decoration: none; color: inherit;">
-                <i class="bi bi-bag" style="font-size: 24px;"></i>
-                <span id="cart-count"
-                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                    style="font-size: 12px; display: none;">
-                    0
-                </span>
-            </a> -->
 
             <div ng-controller="HeaderCtrl">
-  <a ng-click="toggleMiniCart()" class="position-relative" style="cursor:pointer; text-decoration:none; color:inherit;">
-    <i class="bi bi-bag" style="font-size:24px;"></i>
-    <span class="position-absolute top-0 start-100 translate-middle badge bg-danger"
-          ng-show="cartCount > 0">{{ cartCount }}</span>
-  </a>
+                <!-- Mini Cart -->
+                <a ng-click="toggleMiniCart()" class="position-relative"
+                    style="cursor:pointer; text-decoration: none !important; color: inherit; outline: none;">
+                    <i class="bi bi-bag" style="font-size:24px;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge" ng-show="cartCount > 0">{{
+                        cartCount }}</span>
+                </a>
 
-  <div class="mini-cart shadow bg-white p-3"
-       ng-show="showMiniCart"
-       style="position:absolute; right:10px; top:60px; width:300px; border-radius:6px; z-index:999;">
-
-    <h6 class="mb-2 fw-bold">Giỏ hàng</h6>
-
-    <div ng-if="cartItems.length === 0" class="text-center text-muted py-2">
-      Chưa có sản phẩm
-    </div>
-
-    <div ng-repeat="item in cartItems track by $index"
-         class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
-      <div>
-        <img ng-src="{{item.product.image}}" width="50" class="rounded me-2">
-        <strong>{{item.product.name}}</strong><br>
-        <small class="text-muted">Size: {{item.size}} | Màu: {{item.color}}</small>
-      </div>
-      <div class="text-end">
-        <span>{{ item.product.price * item.qty | currency:'₫':'' }}</span><br>
-        <button class="btn btn-sm btn-danger mt-1" ng-click="removeFromCart($index)">X</button>
-      </div>
-    </div>
-
-    <div class="d-flex justify-content-between fw-bold mt-2">
-      <span>Tạm tính:</span>
-      <span>{{ subtotal | currency:'₫':'' }}</span>
-    </div>
-
-    <button class="btn btn-dark w-100 mt-3" ng-click="goToCart()">Xem giỏ hàng</button>
-    <button class="btn btn-outline-secondary w-100 mt-2" ng-click="closeMiniCart()">Đóng</button>
-  </div>
-</div>
+                <div class="mini-cart shadow bg-white p-3" ng-show="showMiniCart"
+                    style="position:absolute; right:10px; top:60px; width:300px;">
+                    <h6 class="mb-2 fw-bold">Giỏ hàng</h6>
+                    <div ng-if="cartItems.length === 0" class="text-center text-muted py-2">Chưa có sản phẩm</div>
+                    <div ng-repeat="item in cartItems track by $index" class="d-flex justify-content-between mb-2">
+                        <div>
+                            <img ng-src="{{item.product.image}}" width="50" class="rounded me-2">
+                            <strong>{{item.product.name}}</strong><br>
+                            <small class="text-muted">Size: {{item.size}} | Màu: {{item.color}}</small>
+                        </div>
+                        <div class="text-end">
+                            <span>{{ item.product.price * item.qty | currency:'₫':'' }}</span><br>
+                            <button class="btn btn-sm btn-danger mt-1" ng-click="removeFromCart(item)">X</button>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold mt-2">
+                        <span>Tạm tính:</span>
+                        <span>{{ subtotal | currency:'₫':'' }}</span>
+                    </div>
+                    <button class="btn btn-dark w-100 mt-3" ng-click="goToCart()">Xem giỏ hàng</button>
+                    <button class="btn btn-outline-secondary w-100 mt-2" ng-click="closeMiniCart()">Đóng</button>
+                </div>
 
 
             </div>
             <a ui-sref="login" class="text-dark" style="cursor: pointer; text-decoration: none;">
                 <div ng-controller="HeaderCtrl" class="d-flex align-items-center gap-3">
                     <!-- Nếu chưa đăng nhập -->
-                    <a ng-if="!currentUser" ui-sref="login" class="text-dark" style="cursor: pointer; text-decoration: none;">
+                    <a ng-if="!currentUser" ui-sref="login" class="text-dark"
+                        style="cursor: pointer; text-decoration: none;">
                         <i class="bi bi-person" style="font-size: 24px;"></i>
                     </a>
 
                     <!-- Nếu đã đăng nhập -->
                     <div ng-if="currentUser" class="dropdown">
-                        <a class="dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" style="text-decoration: none;">
-                        {{ currentUser.firstName || currentUser.email }}
+                        <a class="dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown"
+                            style="text-decoration: none;">
+                            {{ currentUser.firstName || currentUser.email }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" ui-sref="profile">Hồ sơ cá nhân</a></li>
-                            <li><a class="dropdown-item" ng-click="logout()">Đăng xuất</a></li>
+
+                            <!-- Nếu là admin, hiển thị link Admin -->
+                            <li ng-if="currentUser.roleId === 1">
+                                <a class="dropdown-item" href="admin/index.html#!/dashboard" style="cursor: pointer; text-decoration: none;">Quản trị hệ thống</a>
+                            </li>
+
+                            <li><a class="dropdown-item" ng-click="logout()" style="cursor: pointer; text-decoration: none;">Đăng xuất</a></li>
                         </ul>
                     </div>
+
                 </div>
 
 

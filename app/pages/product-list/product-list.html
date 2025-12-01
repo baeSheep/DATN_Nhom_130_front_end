@@ -10,11 +10,25 @@
           <li class="breadcrumb-item">
             <a ui-sref="home" class="text-decoration-none text-dark">Home</a>
           </li>
-          <li class="breadcrumb-item active" aria-current="page">{{selectedCategory ? categoryNames[selectedCategory] :
-            'All Products'}}</li>
+          <li class="breadcrumb-item active" aria-current="page">
+  {{ selectedSubcategory ? 
+     (subcategories | filter:{subcategoryId:selectedSubcategory})[0].subcategoryName 
+     : 'All Products' }}
+</li>
+
         </ol>
       </nav>
     </div>
+
+    <select class="form-select form-select-sm w-auto me-2"
+        ng-model="selectedSubcategory"
+        ng-change="changeSubcategoryFilter()">
+  <option value="">Tất cả danh mục phụ</option>
+  <option ng-repeat="sub in subcategories" value="{{sub.subcategoryId}}">
+    {{sub.subcategoryName}}
+  </option>
+</select>
+
 
     <select class="form-select form-select-sm w-auto" ng-model="sortOption" ng-change="filterAndSortProducts()">
       <option value="">Sắp xếp</option>
@@ -26,29 +40,44 @@
   </div>
 
   <!-- Product Grid -->
-
+  <div class="product-list" ng-class="'page-animate'"></div>
   <div ng-include="'app/components/product-card/product-card.component.html'"></div>
 
   <!-- Pagination -->
 <nav class="mt-5" ng-if="totalPages > 1">
   <ul class="pagination justify-content-center">
-    <li class="page-item" ng-class="{disabled: currentPage == 1}">
-      <a class="page-link" href="#" ng-click="changePage(1)">&laquo;</a>
-    </li>
-    <li class="page-item" ng-class="{disabled: currentPage == 1}">
-      <a class="page-link" href="#" ng-click="changePage(currentPage - 1)">‹</a>
-    </li>
 
-    <li class="page-item" ng-repeat="page in pages" ng-class="{active: currentPage == page}">
-      <a class="page-link" href="#" ng-click="changePage(page)">{{page}}</a>
-    </li>
+    <li class="page-item" ng-class="{disabled: currentPage == 1}">
+  <a class="page-link" href=""
+     ng-click="currentPage > 1 && changePage(1); $event.preventDefault()">&laquo;</a>
+</li>
 
-    <li class="page-item" ng-class="{disabled: currentPage == totalPages}">
-      <a class="page-link" href="#" ng-click="changePage(currentPage + 1)">›</a>
-    </li>
-    <li class="page-item" ng-class="{disabled: currentPage == totalPages}">
-      <a class="page-link" href="#" ng-click="changePage(totalPages)">&raquo;</a>
-    </li>
+<li class="page-item" ng-class="{disabled: currentPage == 1}">
+  <a class="page-link" href=""
+     ng-click="currentPage > 1 && changePage(currentPage - 1); $event.preventDefault()">‹</a>
+</li>
+
+<li class="page-item"
+    ng-repeat="page in pages"
+    ng-class="{active: currentPage == page, disabled: page === '...'}">
+
+  <a class="page-link" href=""
+     ng-click="page !== '...' && changePage(page); $event.preventDefault()">
+     {{page}}
+  </a>
+</li>
+
+<li class="page-item" ng-class="{disabled: currentPage == totalPages}">
+  <a class="page-link" href=""
+     ng-click="currentPage < totalPages && changePage(currentPage + 1); $event.preventDefault()">›</a>
+</li>
+
+<li class="page-item" ng-class="{disabled: currentPage == totalPages}">
+  <a class="page-link" href=""
+     ng-click="currentPage < totalPages && changePage(totalPages); $event.preventDefault()">&raquo;</a>
+</li>
+
+
   </ul>
 </nav>
 

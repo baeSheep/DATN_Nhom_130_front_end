@@ -1,0 +1,17 @@
+<div style="display: flex; height: 100vh; font-family: Arial, sans-serif;">
+    <!-- Sidebar -->
+    <div style="width: 220px; background-color: #bfbfbf; color: rgb(0, 0, 0); padding: 20px; top: 0; box-shadow: 2px 0 5px rgba(0,0,0,0.1);">
+        <ul style="list-style: none; padding: 0; margin-top: 50px;">
+            <li><a ui-sref="dashboard" style="color: rgb(0, 0, 0); display:block; padding:5px 0;">Dashboard</a></li>
+            <li><a ui-sref="users" style="color: rgb(0, 0, 0); display:block; padding:5px 0;">Users</a></li>
+            <li><a ui-sref="orders" style="color: rgb(0, 0, 0); display:block; padding:5px 0;">Orders</a></li>
+        </ul>
+    </div>
+
+    <!-- Main content -->
+    <div style="flex: 1; padding: 20px;">
+        <h1>Dashboard</h1>
+        <p>Total Users: {{dashboard.totalUsers}}</p>
+        <p>Total Orders: {{dashboard.totalOrders}}</p>
+    </div>
+</div>

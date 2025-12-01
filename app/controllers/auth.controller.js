@@ -2,33 +2,34 @@ app.controller("AuthCtrl", function($scope, $state, $rootScope, AuthService) {
     $scope.user = {};
 
     // --- Đăng nhập ---
-    $scope.login = function() {
-        if ($scope.user.email && $scope.user.password) {
-            AuthService.login($scope.user.email, $scope.user.password)
-                .then(function(response) {
-                    const userData = response.data;
-                    console.log("Đăng nhập thành công:", userData);
+   $scope.login = function() {
+    if ($scope.user.email && $scope.user.password) {
+        AuthService.login($scope.user.email, $scope.user.password)
+            .then(function(response) {
+                const userData = response.data;
 
-                    $rootScope.$emit('userUpdated'); // 🔥 phát event để Header cập nhật
+                localStorage.setItem("token", userData.token);
+                localStorage.setItem("user", JSON.stringify(userData));
+                $rootScope.$emit('userUpdated');
 
-                    // Lưu vào localStorage
-                    localStorage.setItem("token", userData.token);
-                    localStorage.setItem("user", JSON.stringify(userData));
-
-                    // Phát event cho toàn app
-                    $rootScope.$broadcast("userLoggedIn", userData);
-
-                    alert("Đăng nhập thành công!");
+                // Chuyển hướng dựa vào role
+                if(userData.roleId === 1){       // ADMIN
+                    $state.go('admin');
+                } else if(userData.roleId === 2){ // EMPLOYEE
+                    $state.go('employee-dashboard'); // bạn có thể tạo state này
+                } else {                          // USER
                     $state.go('home');
-                })
-                .catch(function(error) {
-                    console.error("Lỗi đăng nhập:", error);
-                    alert(error.data || "Đăng nhập thất bại! Vui lòng kiểm tra lại email hoặc mật khẩu.");
-                });
-        } else {
-            alert("Vui lòng nhập đầy đủ email và mật khẩu.");
-        }
-    };
+                }
+
+            })
+            .catch(function(error) {
+                alert(error.data || "Đăng nhập thất bại! Kiểm tra email/mật khẩu.");
+            });
+    } else {
+        alert("Vui lòng nhập đầy đủ email và mật khẩu.");
+    }
+};
+
 
     // --- Đăng ký ---
     $scope.register = function() {

@@ -19,18 +19,12 @@
                             <div class="d-flex gap-3 mb-2">
                                 <div>
                                     <p class="small text-muted mb-1">Size:</p>
-                                    <select class="form-select form-select-sm w-auto" ng-model="item.size"
-                                        ng-options="s for s in item.product.sizes"
-                                        ng-change="updateSize($index, item.size)">
-                                    </select>
+                                    <p class="mb-0">{{ item.size }}</p>
                                 </div>
 
                                 <div>
                                     <p class="small text-muted mb-1">Màu sắc:</p>
-                                    <select class="form-select form-select-sm w-auto" ng-model="item.color"
-                                        ng-options="c.name for c in item.product.colors"
-                                        ng-change="updateColor($index, item.color)">
-                                    </select>
+                                     <p class="mb-0">{{ item.color }}</p>
                                 </div>
                             </div>
 
@@ -38,9 +32,11 @@
                             <div class="d-flex align-items-center">
                                 <button class="btn btn-sm btn-outline-dark" ng-click="vm.decreaseQty($index)">-</button>
                                 <input type="number" class="form-control qty-input mx-2" ng-model="item.qty" min="1"
-                                    style="width:60px;">
+                                    style="width:60px;"
+                                    ng-change="vm.updateQtyFromInput($index)">
                                 <button class="btn btn-sm btn-outline-dark" ng-click="vm.increaseQty($index)">+</button>
                             </div>
+
                         </div>
                     </div>
 

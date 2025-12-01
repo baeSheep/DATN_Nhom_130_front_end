@@ -1,4 +1,4 @@
-app.controller("ProductListCtrl", function($scope, ProductService, CartService) {
+app.controller("ProductListCtrl", function($scope, ProductService, CartService, CategoryService, $stateParams) {
     // --- KHỞI TẠO BIẾN ---
     $scope.currentPage = 1;
     $scope.itemsPerPage = 8;
@@ -11,7 +11,63 @@ app.controller("ProductListCtrl", function($scope, ProductService, CartService) 
     $scope.selectedPriceRange = null;
     $scope.sortOption = '';
 
-    // --- LẤY DỮ LIỆU TỪ BACKEND ---
+$scope.products = [];
+    $scope.filteredProducts = [];
+    $scope.subcategories = [];
+    $scope.selectedSubcategory = $stateParams.subcategoryId || "";
+
+    // Load subcategories
+    CategoryService.getSubcategories().then(function(res) {
+        $scope.subcategories = res.data;
+    });
+
+    // Load products theo subcategory hoặc tất cả
+    function loadProducts() {
+        if ($scope.selectedSubcategory) {
+            CategoryService.getProductsBySubcategory($scope.selectedSubcategory)
+                .then(function(res) {
+                    console.log("Sản phẩm theo subcategory:", res.data);
+                    mapProducts(res.data);
+                });
+        } else {
+            ProductService.getAllProducts()
+                .then(function(res) {
+                    console.log("Tất cả sản phẩm:", res.data);
+                    mapProducts(res.data);
+                });
+        }
+    }
+
+    // Chuẩn hoá data backend -> frontend
+    function mapProducts(data) {
+        $scope.products = data.map(function(p) {
+            return {
+                id: p.productId,
+                name: p.productName,
+                price: p.variants?.[0]?.price || 0,
+                image: p.imageUrls?.[0] || "assets/img/no-image.png",
+                category: p.subcategory?.subcategoryName || "Khác",
+                description: p.description || ""
+            };
+        });
+
+        $scope.filteredProducts = [...$scope.products];
+        $scope.filterAndSortProducts();
+    }
+
+    // Khi đổi subcategory từ dropdown
+    $scope.changeSubcategoryFilter = function() {
+        $state.go('product-list', {
+            subcategoryId: $scope.selectedSubcategory || null
+        }, {
+            reload: true,
+            notify: true
+        });
+    };
+
+    loadProducts();
+
+        // --- LẤY DỮ LIỆU TỪ BACKEND ---
     ProductService.getAllProducts()
         .then(function(response) {
             console.log("Dữ liệu nhận từ API:", response.data);
@@ -100,23 +156,34 @@ app.controller("ProductListCtrl", function($scope, ProductService, CartService) 
         $scope.displayedProducts = $scope.filteredProducts.slice(startIndex, endIndex);
     };
 
-    $scope.updatePagination = function() {
-        $scope.pages = [];
-        if ($scope.totalPages <= 0) return;
+   $scope.updatePagination = function() {
+    $scope.pages = [];
+    if ($scope.totalPages <= 1) return;
 
-        var half = Math.floor($scope.maxPagesToShow / 2);
-        var startPage = Math.max(1, $scope.currentPage - half);
-        var endPage = Math.min($scope.totalPages, startPage + $scope.maxPagesToShow - 1);
+    var total = $scope.totalPages;
+    var current = $scope.currentPage;
+    var max = $scope.maxPagesToShow;
 
-        // điều chỉnh startPage nếu endPage ko đủ maxPagesToShow
-        if (endPage - startPage < $scope.maxPagesToShow - 1) {
-            startPage = Math.max(1, endPage - $scope.maxPagesToShow + 1);
-        }
+    if (total <= max) {
+        for (var i = 1; i <= total; i++) $scope.pages.push(i);
+        return;
+    }
 
-        for (var i = startPage; i <= endPage; i++) {
-            $scope.pages.push(i);
-        }
-    };
+    $scope.pages.push(1);
+
+    if (current > 3) $scope.pages.push('...');
+
+    var start = Math.max(2, current - 1);
+    var end = Math.min(total - 1, current + 1);
+
+    for (var i = start; i <= end; i++) {
+        $scope.pages.push(i);
+    }
+
+    if (current < total - 2) $scope.pages.push('...');
+
+    $scope.pages.push(total);
+};
 
     $scope.changePage = function(page) {
         if (page < 1 || page > ($scope.totalPages || 1)) return;

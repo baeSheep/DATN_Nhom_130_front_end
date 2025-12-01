@@ -1,8 +1,8 @@
     .badge {
-      background-color: rgb(233, 225, 225) !important;
-      color: black !important;
-      border: 1px solid black !important;
-      font-size: 15px;
-      padding: 2px 6px;
+      background-color: rgb(23, 22, 22) !important;
+      color: rgb(255, 255, 255) !important;
+      border: 1px solid rgb(231, 220, 220) !important;
+      font-size: 12px;
+      padding: 4px 13px minimum;
       border-radius: 50%;
     }
